@@ -2440,7 +2440,7 @@
   <div class="top-announcement-bar">
     <span class="top-announcement-badge" data-i18n="top_bar_badge">✨ Special Launch Offer</span>
     <span data-i18n="top_bar_text">🎉 “Garbhajyothi” Kannada Book Release Offer @ ₹568 Only (MRP: ₹799) | Use Code: <strong>GJANU111</strong></span>
-    <a href="#book" class="top-announcement-link" data-i18n="top_bar_link">Order Your Copy Now &rarr;</a>
+    <a href="book/" class="top-announcement-link" data-i18n="top_bar_link">Order Your Copy Now &rarr;</a>
   </div>
 
   <!-- Header -->
@@ -2484,7 +2484,7 @@
           <div class="hero-milestone-pill">
             <span style="font-size:1.1rem;">🪔</span>
             <span data-i18n="hero_pill_text">✨ <strong>New Book Launch:</strong> 40+ Pre-orders on Day 1!</span>
-            <a href="#book" data-i18n="hero_pill_link">Order Now &rarr;</a>
+            <a href="book/" data-i18n="hero_pill_link">Order Now &rarr;</a>
           </div>
           <span class="hero-pretitle" data-i18n="hero_pretitle">A Sacred Brand Movement</span>
           <h1 id="hero-heading" class="hero-title" data-i18n="hero_title"><span class="brand-name">GARBHA JYOTHI</span>™
@@ -2494,7 +2494,7 @@
             wisdom with modern mind science - turning womb-light into world-light.
           </p>
           <div class="hero-buttons">
-            <a href="#book" class="btn btn-gold-glow" data-i18n="hero_btn_book">📖 Garbhajyothi Book</a>
+            <a href="book/" class="btn btn-gold-glow" data-i18n="hero_btn_book">📖 Garbhajyothi Book</a>
             <a href="#contact" class="btn btn-primary" data-i18n="hero_btn_primary">Book Free Webinar</a>
             <a href="#beginnings" class="btn btn-secondary" data-i18n="hero_btn_secondary">Divine Beginnings</a>
           </div>
@@ -2509,8 +2509,11 @@
         </div>
       </section>
 
-      <!-- Featured Book Showcase Section -->
-      <section id="book" class="reveal book-section" aria-labelledby="book-heading">
+
+      <!-- Book Section (Moved to /book/index.html) -->
+      <div id="book" style="display:none;" aria-hidden="true"></div>
+        <!-- Section removed and relocated to /book/index.html -->
+        <section style="display:none !important;" aria-hidden="true">
         <div class="book-milestone-ribbon">
           <span>✨</span>
           <span data-i18n="book_milestone_badge">40+ COPIES SOLD BEFORE OFFICIAL LAUNCH • RELEASE OFFER ₹568 ONLY</span>
@@ -3962,6 +3965,16 @@
 
     // Initialize Liquid Glass on load
     window.addEventListener('DOMContentLoaded', initLiquidGlass);
+
+    // Smooth redirect for #book hash to dedicated book landing page
+    if (window.location.hash === '#book') {
+      window.location.replace('book/');
+    }
+    window.addEventListener('hashchange', function() {
+      if (window.location.hash === '#book') {
+        window.location.replace('book/');
+      }
+    });
   </script>
 </body>
 

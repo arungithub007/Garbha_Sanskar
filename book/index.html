@@ -72,7 +72,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Noto+Serif+Kannada:wght@600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Rozha+One&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Noto+Serif+Kannada:wght@600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
     rel="stylesheet">
 
   <style>
@@ -107,8 +107,8 @@
       --gold-glow-lg: 0 0 45px rgba(229, 169, 82, 0.5);
 
       /* Typography */
-      --font-display: 'Cinzel Decorative', 'Rozha One', serif;
-      --font-heading: 'Cinzel', serif;
+      --font-display: 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-heading: 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-body: 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-kannada-serif: 'Noto Serif Kannada', serif;
       --font-kannada-sans: 'Noto Sans Kannada', sans-serif;
@@ -213,6 +213,7 @@
     .gradient-gold-text {
       background: linear-gradient(135deg, #FFE58F 0%, #E5A952 50%, #94612D 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
       display: inline-block;
     }
@@ -986,7 +987,7 @@
     }
 
     .testimonial-quote-icon {
-      font-family: Georgia, serif;
+      font-family: 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 3rem;
       line-height: 1;
       color: rgba(229, 169, 82, 0.35);
@@ -1381,6 +1382,519 @@
       .book-mockup-container { width: 260px; height: 380px; }
       .book-mockup-title { font-size: 1.95rem; }
     }
+
+    /* ==========================================================================
+       LANGUAGE TOGGLE SWITCH
+       ========================================================================== */
+    .lang-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lang-label.active {
+      color: var(--gold-light);
+    }
+
+    .lang-toggle-track {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: rgba(229, 169, 82, 0.2);
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle-track:hover {
+      background: rgba(229, 169, 82, 0.35);
+    }
+
+    .lang-toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, #FFE58F, #E5A952);
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .lang-toggle-track.kn .lang-toggle-thumb {
+      transform: translateX(20px);
+    }
+
+    /* Coming Soon Badge */
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, rgba(229, 169, 82, 0.15), rgba(148, 97, 45, 0.25));
+      border: 1px solid rgba(229, 169, 82, 0.5);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 8px;
+      animation: comingSoonPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes comingSoonPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 82, 0.3); }
+      50% { box-shadow: 0 0 12px 2px rgba(229, 169, 82, 0.25); }
+    }
+
+    .coming-soon-card {
+      opacity: 0.75;
+      pointer-events: auto;
+    }
+
+    .coming-soon-card .btn {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* Language-specific typography rules */
+    html[lang="en"] body {
+      font-family: 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3,
+    html[lang="en"] h4,
+    html[lang="en"] h5,
+    html[lang="en"] .font-display,
+    html[lang="en"] .brand-wordmark {
+      font-family: 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[lang="kn"] body {
+      font-family: var(--font-kannada-sans), 'Lato', -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    html[lang="kn"] h1,
+    html[lang="kn"] h2,
+    html[lang="kn"] h3,
+    html[lang="kn"] h4,
+    html[lang="kn"] h5,
+    html[lang="kn"] .font-display {
+      font-family: var(--font-kannada-serif), 'Lato', serif;
+    }
+
+    /* =========================================================================
+       Featured Book Showcase Section (Moved from Main Site)
+       ========================================================================= */
+    .book-showcase-section {
+      padding: 55px 0 85px;
+      position: relative;
+    }
+
+    .book-milestone-ribbon {
+      background: linear-gradient(90deg, rgba(138, 90, 18, 0.5), rgba(212, 175, 55, 0.3), rgba(138, 90, 18, 0.5));
+      border: 1px solid rgba(229, 169, 82, 0.5);
+      border-radius: 50px;
+      padding: 10px 24px;
+      max-width: fit-content;
+      margin: 0 auto 35px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 1.02rem;
+      box-shadow: 0 4px 20px rgba(229, 169, 82, 0.25);
+      text-align: center;
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 4px 20px rgba(229, 169, 82, 0.25); }
+      50% { box-shadow: 0 4px 30px rgba(229, 169, 82, 0.45); }
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .book-card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      perspective: 1000px;
+    }
+
+    .book-img-container {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 320px;
+      border-radius: 14px;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .book-img-container:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .book-cover-image {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      filter: drop-shadow(-10px 15px 28px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 25px rgba(229, 169, 82, 0.25));
+      transition: filter 0.4s ease;
+    }
+
+    .book-img-container:hover .book-cover-image {
+      filter: drop-shadow(-14px 20px 35px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 35px rgba(229, 169, 82, 0.45));
+    }
+
+    .book-cover-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, #C2185B, #E91E63);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(233, 30, 99, 0.4);
+      z-index: 5;
+    }
+
+    .book-rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(229, 169, 82, 0.1);
+      border: 1px solid rgba(229, 169, 82, 0.3);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    .book-rating-stars {
+      color: #FFD700;
+      letter-spacing: 2px;
+    }
+
+    .book-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .book-main-title {
+      font-size: 2.25rem;
+      line-height: 1.25;
+      color: var(--gold-light);
+      margin: 4px 0 0;
+    }
+
+    .book-author-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .book-author-tag strong {
+      color: var(--gold-bright);
+    }
+
+    .book-quote-banner {
+      background: linear-gradient(135deg, rgba(148, 97, 45, 0.35), rgba(229, 169, 82, 0.12));
+      border-left: 4px solid var(--gold-bright);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .book-desc-p {
+      font-size: 1.05rem;
+      color: var(--text-white);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .book-offer-box {
+      background: linear-gradient(135deg, rgba(35, 17, 12, 0.95), rgba(58, 30, 22, 0.9));
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(229, 169, 82, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .book-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .book-mrp {
+      font-size: 1.2rem;
+      color: rgba(209, 184, 157, 0.6);
+      text-decoration: line-through;
+    }
+
+    .book-price-current {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFE58F;
+      text-shadow: 0 2px 10px rgba(229, 169, 82, 0.4);
+    }
+
+    .book-savings-pill {
+      background: linear-gradient(135deg, #2E7D32, #4CAF50);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+    }
+
+    .book-offer-urgency {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #FFB74D;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .coupon-box {
+      background: rgba(20, 10, 6, 0.7);
+      border: 1px dashed var(--gold-bright);
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .coupon-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .coupon-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .coupon-code {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+
+    .coupon-copy-btn {
+      background: rgba(229, 169, 82, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 169, 82, 0.4);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .coupon-copy-btn:hover {
+      background: var(--gold-bright);
+      color: var(--bg-dark-brown);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(229, 169, 82, 0.4);
+    }
+
+    .coupon-copy-btn.copied {
+      background: #4CAF50;
+      color: #FFFFFF;
+      border-color: #4CAF50;
+    }
+
+    .book-actions-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-notionpress {
+      background: linear-gradient(135deg, #8A5A12, #D4AF37);
+      color: #070402;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 20px rgba(229, 169, 82, 0.35);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-notionpress:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(229, 169, 82, 0.55);
+      color: #000;
+    }
+
+    .btn-amazon {
+      background: linear-gradient(135deg, #FF9900, #FFB84D);
+      color: #111111;
+      font-weight: 800;
+      padding: 14px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-amazon:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 153, 0, 0.5);
+      color: #000;
+    }
+
+    .btn-ask-questions {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 169, 82, 0.35);
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ask-questions:hover {
+      background: rgba(229, 169, 82, 0.15);
+      border-color: var(--gold-bright);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .book-features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .book-feature-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(229, 169, 82, 0.18);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .book-feature-card:hover {
+      border-color: rgba(229, 169, 82, 0.45);
+      background: rgba(229, 169, 82, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .book-feature-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .book-feature-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 0 0 4px 0;
+    }
+
+    .book-feature-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 992px) {
+      .book-grid {
+        grid-template-columns: 1fr;
+      }
+      .book-features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .lang-toggle-wrap {
+        gap: 5px;
+      }
+      .lang-label {
+        font-size: 0.7rem;
+      }
+    }
   </style>
 </head>
 
@@ -1437,15 +1951,24 @@
           <img src="../GarbhaJyothi/Icons_and_images/IMG-20260722-WA0031.jpg" alt="Garbha Jyothi Emblem" class="book-brand-logo">
           <div class="book-brand-text">
             <h1 class="brand-wordmark">GARBHA JYOTHI</h1>
-            <p class="book-brand-tagline">Light from the Womb to the World</p>
+            <p class="book-brand-tagline" data-i18n="brand_tagline">Light from the Womb to the World</p>
           </div>
         </a>
 
         <div class="nav-actions">
+          <!-- Language Toggle -->
+          <div class="lang-toggle-wrap" title="Switch Language / ಭಾಷೆ ಬದಲಿಸಿ">
+            <span class="lang-label active" id="langLabelEn" onclick="setBookLang('en')">EN</span>
+            <div class="lang-toggle-track" id="langToggleTrack" onclick="toggleBookLang()" role="switch" aria-checked="false" aria-label="Toggle between English and Kannada">
+              <div class="lang-toggle-thumb"></div>
+            </div>
+            <span class="lang-label" id="langLabelKn" onclick="setBookLang('kn')">ಕನ್ನಡ</span>
+          </div>
+
           <a href="https://www.garbhajyothi.com/" class="nav-back-link">
-            <span>&larr;</span> <span>Main Site</span>
+            <span>&larr;</span> <span data-i18n="nav_main_site">Main Site</span>
           </a>
-          <a href="#pricing" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.88rem;">Get The Book</a>
+          <a href="#pricing" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.88rem;" data-i18n="nav_get_book">Get The Book</a>
         </div>
       </div>
     </div>
@@ -1453,79 +1976,125 @@
 
   <main>
     <!-- =======================================================================
-         1. HERO SECTION (Above the fold)
+         1. FEATURED BOOK SHOWCASE HERO (Above the fold)
          ======================================================================= -->
-    <section class="hero-section" id="hero">
+    <section class="hero-section book-showcase-section" id="hero" aria-labelledby="book-heading">
       <div class="container">
-        <div class="hero-grid">
-          
-          <!-- Hero Text Content -->
-          <div class="hero-content">
-            <div class="hero-pill-badge">
-              <span>🪔</span>
-              <span>The Official Book Launch</span>
+        <div class="book-milestone-ribbon">
+          <span>✨</span>
+          <span data-i18n="book_milestone_badge">40+ COPIES SOLD BEFORE OFFICIAL LAUNCH • RELEASE OFFER ₹568 ONLY</span>
+          <span>🪔</span>
+        </div>
+
+        <div class="book-grid">
+          <!-- Left Column: Book Image & Rating -->
+          <div class="book-card-wrap">
+            <div class="book-img-container">
+              <span class="book-cover-badge" data-i18n="book_card_badge">Release Offer</span>
+              <img src="../GarbhaJyothi/Icons_and_images/book.png" alt="Garbhajyothi Book Cover" class="book-cover-image">
             </div>
 
-            <div>
-              <h1 class="hero-title-main gradient-gold-text font-display">GARBHA JYOTHI</h1>
-              <div class="hero-title-kannada">“ಗರ್ಭಜ್ಯೋತಿ” — ಒಂದು ಪವಿತ್ರ ಮಾರ್ಗದರ್ಶಿ</div>
-            </div>
-
-            <p class="hero-subtitle">
-              A Sacred Guide to Conscious Motherhood — Light from the Womb to the World.
-            </p>
-
-            <p class="hero-hook-line">
-              “The ancient science every expecting mother wishes she'd known sooner.”
-            </p>
-
-            <div class="hero-cta-group">
-              <a href="#pricing" class="btn btn-primary">
-                <span>📖</span>
-                <span>Get Your Copy</span>
-              </a>
-              <a href="#free-sample" class="btn btn-secondary">
-                <span>✨</span>
-                <span>Read a Free Chapter</span>
-              </a>
-            </div>
-
-            <div class="hero-trust-line">
-              <span>✍️</span>
-              <span>Written by <strong>Anusha C G</strong>, Founder of <span class="brand-wordmark">Garbha Jyothi™</span></span>
+            <div class="book-rating-badge">
+              <span class="book-rating-stars">★★★★★</span>
+              <span data-i18n="book_rating_text">40+ Early Copies Booked • 100% Love</span>
             </div>
           </div>
 
-          <!-- Hero 3D Book Cover Presentation -->
-          <div class="hero-book-wrap">
-            <div class="book-mockup-container">
-              <!-- PLACEHOLDER: swap in real book cover art image below if available -->
-              <div class="book-mockup-3d">
-                <div class="book-spine-line"></div>
-                <div class="book-badge-ribbon">New Release</div>
-                
-                <div>
-                  <h2 class="book-mockup-title">ಗರ್ಭಜ್ಯೋತಿ</h2>
-                  <div class="book-mockup-eng-title">GARBHA JYOTHI</div>
-                </div>
+          <!-- Right Column: Glorified Description, Offer & Buy Links -->
+          <div class="book-details">
+            <div>
+              <span class="section-eyebrow" data-i18n="book_pretitle" style="margin-bottom: 6px;">✨ A Sacred Milestone in Kannada ✨</span>
+              <h1 id="book-heading" class="book-main-title gradient-gold-text" data-i18n="book_title">ಗರ್ಭಜ್ಯೋತಿ — ಒಂದು ಹೊಸ ಮೈಲಿಗಲ್ಲು!</h1>
+              <div class="book-author-tag">
+                <span data-i18n="book_written_by">Written with Love & Devotion by</span>
+                <strong>Anusha C G</strong>
+              </div>
+            </div>
 
-                <div class="book-mockup-emblem">
-                  <img src="../GarbhaJyothi/Icons_and_images/icon.png" alt="Garbha Jyothi Sacred Emblem" />
-                </div>
+            <div class="book-quote-banner">
+              <p style="margin: 0;" data-i18n="book_highlight_quote">
+                “ಗರ್ಭಜ್ಯೋತಿ — ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ ನಿಮ್ಮ ಗರ್ಭಯಾತ್ರೆಯ ಸಂಗಾತಿ.” 🪔✨
+              </p>
+            </div>
 
+            <p class="book-desc-p" data-i18n-html="book_body1">
+              ನನ್ನ ಕನ್ನಡ ಪುಸ್ತಕ <strong>“ಗರ್ಭಜ್ಯೋತಿ”</strong> ಲೋಕಾರ್ಪಣೆಯಾಗುವ ಮೊದಲೇ <strong>40+ ಪ್ರತಿಗಳು ಮಾರಾಟವಾಗಿವೆ!</strong> ನಿಮ್ಮ ಪ್ರೀತಿ, ನಂಬಿಕೆ ಮತ್ತು ವಿಶ್ವಾಸಕ್ಕೆ ನಾನು ಚಿರಋಣಿ. ❤️🙏
+            </p>
+
+            <p class="book-desc-p" data-i18n-html="book_body2">
+              ಕನ್ನಡದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ, <em>ಗರ್ಭಧಾರಣೆಗೆ ಪ್ರಯತ್ನಿಸುವವರಿಗೆ ಮಾತ್ರ</em> ಸಮರ್ಪಿತವಾದ ಈ ಪುಸ್ತಕವು ಕೇವಲ ದೇಹವನ್ನಷ್ಟೇ ಅಲ್ಲ — <strong>ಮನಸ್ಸು ಮತ್ತು ಆತ್ಮವನ್ನೂ ಗರ್ಭಧಾರಣೆಗೆ ಸಿದ್ಧಪಡಿಸುವ ಸಂಕ್ಷಿಪ್ತ ಮಾರ್ಗದರ್ಶಿ.</strong>
+            </p>
+
+            <!-- Price & Coupon Box -->
+            <div class="book-offer-box">
+              <div class="book-price-row">
+                <span class="book-mrp" data-i18n="book_mrp_text">MRP: ₹799</span>
+                <span class="book-price-current" data-i18n="book_price_text">₹568</span>
+                <span class="book-savings-pill" data-i18n="book_save_text">Release Offer: ₹231 OFF</span>
+              </div>
+
+              <div class="book-offer-urgency">
+                <span>⚡</span>
+                <span data-i18n="book_urgency_text">ಮೊದಲ 20 ನೋಂದಣಿಗಳಿಗೆ ಮಾತ್ರ ಈ ವಿಶೇಷ ಕೊಡುಗೆ! (Limited to First 20 Orders)</span>
+              </div>
+
+              <div class="coupon-box">
+                <div class="coupon-info">
+                  <span class="coupon-label" data-i18n="coupon_label">NotionPress Coupon Code</span>
+                  <span class="coupon-code">GJANU111</span>
+                </div>
+                <button type="button" id="couponCopyBtn" class="coupon-copy-btn" onclick="copyCouponCode()">
+                  <span>📋</span> <span data-i18n="coupon_copy_btn">Copy Code</span>
+                </button>
+              </div>
+
+              <!-- Action Links -->
+              <div class="book-actions-group">
+                <a href="https://notionpress.com/read/garbhajyothi" target="_blank" rel="noopener noreferrer" class="btn btn-notionpress">
+                  <span>🛒</span> <span data-i18n="btn_notionpress">Order on NotionPress (Code: GJANU111)</span>
+                </a>
+                <a href="https://amzn.in/d/0aCG8naq" target="_blank" rel="noopener noreferrer" class="btn btn-amazon">
+                  <span>📦</span> <span data-i18n="btn_amazon">Shop on Amazon</span>
+                </a>
+                <a href="https://amzn.in/d/04LjwriC" target="_blank" rel="noopener noreferrer" class="btn-ask-questions">
+                  <span>💬</span> <span data-i18n="btn_questions">Product Questions? Ask on Amazon</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="book-features-grid">
+              <div class="book-feature-card">
+                <div class="book-feature-icon">🪔</div>
                 <div>
-                  <p style="font-size:0.78rem; color:var(--text-white); font-style:italic; line-height:1.4; margin-bottom:8px;">
-                    “ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ ನಿಮ್ಮ ಗರ್ಭಯಾತ್ರೆಯ ಸಂಗಾತಿ”
-                  </p>
-                  <div class="book-mockup-author">
-                    Anusha C G
-                    <span>Founder, Garbha Jyothi™</span>
-                  </div>
+                  <h4 class="book-feature-title" data-i18n="feat_f1_title">ಮನಸ್ಸು ಮತ್ತು ದೇಹದ ಸಿದ್ಧತೆ</h4>
+                  <p class="book-feature-desc" data-i18n="feat_f1_desc">ಗರ್ಭಧಾರಣೆಗೆ ಮುನ್ನ ದೇಹ, ಭಾವನೆ ಮತ್ತು ಶಕ್ತಿ ಕ್ಷೇತ್ರವನ್ನು ಶುದ್ಧೀಕರಿಸುವ ಮಾರ್ಗ.</p>
+                </div>
+              </div>
+              <div class="book-feature-card">
+                <div class="book-feature-icon">🌸</div>
+                <div>
+                  <h4 class="book-feature-title" data-i18n="feat_f2_title">ಪ್ರಾಚೀನ ಗರ್ಭ ಸಂಸ್ಕಾರ + ವಿಜ್ಞಾನ</h4>
+                  <p class="book-feature-desc" data-i18n="feat_f2_desc">ಸಾವಿರಾರು ವರ್ಷಗಳ ವೈದಿಕ ಜ್ಞಾನ ಮತ್ತು ಆಧುನಿಕ ನರವಿಜ್ಞಾನದ ಅಪೂರ್ವ ಸಂಗಮ.</p>
+                </div>
+              </div>
+              <div class="book-feature-card">
+                <div class="book-feature-icon">💖</div>
+                <div>
+                  <h4 class="book-feature-title" data-i18n="feat_f3_title">ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ</h4>
+                  <p class="book-feature-desc" data-i18n="feat_f3_desc">ಹಿಂದಿನ ನಷ್ಟದ ನೋವು, ಗರ್ಭಧಾರಣೆಯ ಆತಂಕ ಕಳೆದು ಸಕಾರಾತ್ಮಕ ವಿಶ್ವಾಸ ಮೂಡಿಸುತ್ತದೆ.</p>
+                </div>
+              </div>
+              <div class="book-feature-card">
+                <div class="book-feature-icon">📖</div>
+                <div>
+                  <h4 class="book-feature-title" data-i18n="feat_f4_title">ಸ್ಪಷ್ಟ ಕನ್ನಡ ಕೈಪಿಡಿ</h4>
+                  <p class="book-feature-desc" data-i18n="feat_f4_desc">ದಂಪತಿಗಳಿಗೆ ಸುಲಭವಾಗಿ ಅಳವಡಿಸಿಕೊಳ್ಳಬಹುದಾದ ಸಂಕ್ಷಿಪ್ತ ಹಾಗೂ ಪ್ರಾಯೋಗಿಕ ಪುಸ್ತಕ.</p>
                 </div>
               </div>
             </div>
-          </div>
 
+          </div>
         </div>
       </div>
     </section>
@@ -1537,9 +2106,9 @@
       <div class="container">
         <div class="problem-card-wrap">
           <div class="text-center">
-            <span class="section-eyebrow">The Unspoken Reality</span>
-            <h2 class="section-title">Pregnancy Prepares Your Body.<br>Who Prepares Your Mind &amp; Soul?</h2>
-            <p class="section-subtitle" style="margin-bottom: 25px;">
+            <span class="section-eyebrow" data-i18n="prob_eyebrow">The Unspoken Reality</span>
+            <h2 class="section-title" data-i18n-html="prob_title">Pregnancy Prepares Your Body.<br>Who Prepares Your Mind &amp; Soul?</h2>
+            <p class="section-subtitle" style="margin-bottom: 25px;" data-i18n="prob_subtitle">
               Modern pregnancy is filled with endless medical scans, prescriptions, and physical checklists. Yet, the emotional state of the mother — which shapes the baby's developing nervous system — is left completely unattended.
             </p>
           </div>
@@ -1548,32 +2117,32 @@
             <div class="problem-item">
               <div class="problem-icon">🌧️</div>
               <div>
-                <h4>Unaddressed Prenatal Anxiety &amp; Fear</h4>
-                <p>Mothers carry silent worries about labor, past miscarriages, or parental adequacy without structured guidance to release emotional trauma.</p>
+                <h4 data-i18n="prob_p1_title">Unaddressed Prenatal Anxiety &amp; Fear</h4>
+                <p data-i18n="prob_p1_desc">Mothers carry silent worries about labor, past miscarriages, or parental adequacy without structured guidance to release emotional trauma.</p>
               </div>
             </div>
 
             <div class="problem-item">
               <div class="problem-icon">⚡</div>
               <div>
-                <h4>The Disconnect Between Mother &amp; Womb</h4>
-                <p>Busy schedules and clinical routines often turn pregnancy into a waiting period rather than a deeply conscious daily bond with the unborn child.</p>
+                <h4 data-i18n="prob_p2_title">The Disconnect Between Mother &amp; Womb</h4>
+                <p data-i18n="prob_p2_desc">Busy schedules and clinical routines often turn pregnancy into a waiting period rather than a deeply conscious daily bond with the unborn child.</p>
               </div>
             </div>
 
             <div class="problem-item">
               <div class="problem-icon">🌀</div>
               <div>
-                <h4>Inherited Generational Stress Patterns</h4>
-                <p>Unconscious familial fears and ancestral stresses get passed down simply because no one showed us the sacred tools to break the cycle.</p>
+                <h4 data-i18n="prob_p3_title">Inherited Generational Stress Patterns</h4>
+                <p data-i18n="prob_p3_desc">Unconscious familial fears and ancestral stresses get passed down simply because no one showed us the sacred tools to break the cycle.</p>
               </div>
             </div>
 
             <div class="problem-item">
               <div class="problem-icon">🤝</div>
               <div>
-                <h4>Partners Left as Helpless Bystanders</h4>
-                <p>Fathers and partners often feel excluded or unsure of how to actively participate in nurturing the life blossoming inside the womb.</p>
+                <h4 data-i18n="prob_p4_title">Partners Left as Helpless Bystanders</h4>
+                <p data-i18n="prob_p4_desc">Fathers and partners often feel excluded or unsure of how to actively participate in nurturing the life blossoming inside the womb.</p>
               </div>
             </div>
           </div>
@@ -1594,27 +2163,27 @@
           </div>
 
           <div class="author-content">
-            <span class="section-eyebrow">Meet The Author</span>
-            <h2 class="section-title" style="margin-bottom: 10px;">Anusha C G</h2>
-            <p style="color:var(--gold-bright); font-weight:700; margin-top:-10px;">Founder, Garbha Jyothi™ &amp; Conscious Motherhood Guide</p>
+            <span class="section-eyebrow" data-i18n="author_eyebrow">Meet The Author</span>
+            <h2 class="section-title" style="margin-bottom: 10px;" data-i18n="author_title">Anusha C G</h2>
+            <p style="color:var(--gold-bright); font-weight:700; margin-top:-10px;" data-i18n="author_role">Founder, Garbha Jyothi™ &amp; Conscious Motherhood Guide</p>
 
             <!-- PLACEHOLDER: author story text to finalize with Anusha -->
-            <blockquote class="author-pull-quote">
+            <blockquote class="author-pull-quote" data-i18n="author_quote">
               “In the silence of heartbreak, I discovered that creation begins long before birth — in the conscious energy of the womb.”
             </blockquote>
 
             <!-- PLACEHOLDER: Author background story paragraph 1 -->
-            <p class="author-p">
+            <p class="author-p" data-i18n-html="author_p1">
               Six months into marriage, Anusha experienced the devastating loss of a heartbeat — a heartbreak that shattered her physically, mentally, and emotionally. Refusing to let grief define her destiny, she embarked on an intensive quest into the ancient Vedic science of <em>Garbha Sanskar</em>.
             </p>
 
             <!-- PLACEHOLDER: Author background story paragraph 2 -->
-            <p class="author-p">
+            <p class="author-p" data-i18n-html="author_p2">
               For three months, she systematically healed her body, quieted her nervous system, and realigned her spirit. When she conceived again, she did not just carry a pregnancy; she carried pure consciousness. Through daily <em>Garbh Samvaad</em> (womb dialogue), she spoke to her baby daily. During labor, when she whispered <em>“We are safe,”</em> her baby listened and arrived in serene, radiant peace.
             </p>
 
             <!-- PLACEHOLDER: Author background story paragraph 3 -->
-            <p class="author-p">
+            <p class="author-p" data-i18n-html="author_p3">
               That sacred rebirth gave rise to <strong>Garbha Jyothi™</strong>. Today, Anusha has guided thousands of expectant mothers and couples to transition from fear to faith — turning womb-light into world-light.
             </p>
           </div>
@@ -1629,9 +2198,9 @@
     <section class="inside-section" id="whats-inside">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">A Complete 9-Month Roadmap</span>
-          <h2 class="section-title">What’s Inside The Book</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="inside_eyebrow">A Complete 9-Month Roadmap</span>
+          <h2 class="section-title" data-i18n="inside_title">What’s Inside The Book</h2>
+          <p class="section-subtitle" data-i18n="inside_subtitle">
             A practical, trimester-by-trimester companion that guides your daily routine from early conception to conscious birth.
           </p>
         </div>
@@ -1641,16 +2210,16 @@
           <!-- Trimester 1 -->
           <div class="trimester-card">
             <div>
-              <span class="trimester-number">Phase 01 • Weeks 1–12</span>
-              <h3 class="trimester-title">Trimester One<br><span class="gradient-gold-text">Rooting the Light</span></h3>
+              <span class="trimester-number" data-i18n="tri1_phase">Phase 01 • Weeks 1–12</span>
+              <h3 class="trimester-title" data-i18n-html="tri1_title">Trimester One<br><span class="gradient-gold-text">Rooting the Light</span></h3>
               <ul class="trimester-list">
-                <li><strong>Sankalpa:</strong> Setting conscious maternal intentions &amp; energy alignment.</li>
-                <li><strong>Ayurvedic Diet Reset:</strong> Soothing nausea and nourishing the cellular womb temple.</li>
-                <li><strong>Nervous System Grounding:</strong> Easing early anxiety and emotional volatility.</li>
-                <li><strong>Sacred Rest:</strong> Honoring the delicate early weeks of cellular creation.</li>
+                <li data-i18n-html="tri1_li1"><strong>Sankalpa:</strong> Setting conscious maternal intentions &amp; energy alignment.</li>
+                <li data-i18n-html="tri1_li2"><strong>Ayurvedic Diet Reset:</strong> Soothing nausea and nourishing the cellular womb temple.</li>
+                <li data-i18n-html="tri1_li3"><strong>Nervous System Grounding:</strong> Easing early anxiety and emotional volatility.</li>
+                <li data-i18n-html="tri1_li4"><strong>Sacred Rest:</strong> Honoring the delicate early weeks of cellular creation.</li>
               </ul>
             </div>
-            <div style="font-size:0.85rem; color:var(--gold-bright); font-style:italic;">
+            <div style="font-size:0.85rem; color:var(--gold-bright); font-style:italic;" data-i18n="tri1_focus">
               Focus: Foundation, Safety &amp; Cellular Nourishment
             </div>
           </div>
@@ -1658,16 +2227,16 @@
           <!-- Trimester 2 -->
           <div class="trimester-card">
             <div>
-              <span class="trimester-number">Phase 02 • Weeks 13–27</span>
-              <h3 class="trimester-title">Trimester Two<br><span class="gradient-gold-text">Nurturing the Glow</span></h3>
+              <span class="trimester-number" data-i18n="tri2_phase">Phase 02 • Weeks 13–27</span>
+              <h3 class="trimester-title" data-i18n-html="tri2_title">Trimester Two<br><span class="gradient-gold-text">Nurturing the Glow</span></h3>
               <ul class="trimester-list">
-                <li><strong>Garbh Samvaad:</strong> Daily structured speaking &amp; heart-connection rituals with the baby.</li>
-                <li><strong>Mantra &amp; Ragas:</strong> Sound therapy to stimulate cognitive &amp; sensory neural pathways.</li>
-                <li><strong>Couple Bonding:</strong> Bringing the father into daily touch, voice, and prayer rituals.</li>
-                <li><strong>Chakra Harmonization:</strong> Emotional clearing of maternal lineage blockages.</li>
+                <li data-i18n-html="tri2_li1"><strong>Garbh Samvaad:</strong> Daily structured speaking &amp; heart-connection rituals with the baby.</li>
+                <li data-i18n-html="tri2_li2"><strong>Mantra &amp; Ragas:</strong> Sound therapy to stimulate cognitive &amp; sensory neural pathways.</li>
+                <li data-i18n-html="tri2_li3"><strong>Couple Bonding:</strong> Bringing the father into daily touch, voice, and prayer rituals.</li>
+                <li data-i18n-html="tri2_li4"><strong>Chakra Harmonization:</strong> Emotional clearing of maternal lineage blockages.</li>
               </ul>
             </div>
-            <div style="font-size:0.85rem; color:var(--gold-bright); font-style:italic;">
+            <div style="font-size:0.85rem; color:var(--gold-bright); font-style:italic;" data-i18n="tri2_focus">
               Focus: Active Dialogue, Shared Love &amp; Brain Stimulation
             </div>
           </div>
@@ -1675,16 +2244,16 @@
           <!-- Trimester 3 -->
           <div class="trimester-card">
             <div>
-              <span class="trimester-number">Phase 03 • Weeks 28–40</span>
-              <h3 class="trimester-title">Trimester Three<br><span class="gradient-gold-text">Welcoming the Flame</span></h3>
+              <span class="trimester-number" data-i18n="tri3_phase">Phase 03 • Weeks 28–40</span>
+              <h3 class="trimester-title" data-i18n-html="tri3_title">Trimester Three<br><span class="gradient-gold-text">Welcoming the Flame</span></h3>
               <ul class="trimester-list">
-                <li><strong>Birth Visualizations:</strong> Replacing labor fear with sacred birth trust.</li>
-                <li><strong>Pranayama for Birth:</strong> Rhythmic breathing practices for smooth, serene labor.</li>
-                <li><strong>Garbh Samvaad for Labor:</strong> Guiding your baby to rotate and descend calmly.</li>
-                <li><strong>Postpartum Orientation:</strong> 40-day golden window for mother’s rejuvenation.</li>
+                <li data-i18n-html="tri3_li1"><strong>Birth Visualizations:</strong> Replacing labor fear with sacred birth trust.</li>
+                <li data-i18n-html="tri3_li2"><strong>Pranayama for Birth:</strong> Rhythmic breathing practices for smooth, serene labor.</li>
+                <li data-i18n-html="tri3_li3"><strong>Garbh Samvaad for Labor:</strong> Guiding your baby to rotate and descend calmly.</li>
+                <li data-i18n-html="tri3_li4"><strong>Postpartum Orientation:</strong> 40-day golden window for mother’s rejuvenation.</li>
               </ul>
             </div>
-            <div style="font-size:0.85rem; color:var(--gold-bright); font-style:italic;">
+            <div style="font-size:0.85rem; color:var(--gold-bright); font-style:italic;" data-i18n="tri3_focus">
               Focus: Fear Release, Gentle Birthing &amp; Postnatal Light
             </div>
           </div>
@@ -1692,7 +2261,7 @@
         </div>
 
         <!-- Ancient Practice + Modern Science Note -->
-        <div class="inside-science-note">
+        <div class="inside-science-note" data-i18n-html="inside_science">
           🔬 <strong>The Integrative Promise:</strong> Every single practice in this book pairs timeless Vedic wisdom with the latest neuroscience, epigenetics, and prenatal psychology behind why it works.
         </div>
       </div>
@@ -1704,9 +2273,9 @@
     <section class="different-section" id="why-different">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">Beyond Ordinary Parenting Books</span>
-          <h2 class="section-title">Why This Book is Different</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="diff_eyebrow">Beyond Ordinary Parenting Books</span>
+          <h2 class="section-title" data-i18n="diff_title">Why This Book is Different</h2>
+          <p class="section-subtitle" data-i18n="diff_subtitle">
             Most books tell you what happens to your uterus. This book teaches you how to awaken the consciousness of your child.
           </p>
         </div>
@@ -1715,32 +2284,32 @@
           
           <div class="diff-card">
             <div class="diff-icon">🧬</div>
-            <h3>Vedic Wisdom + Modern Mind Science</h3>
-            <p>The world’s first truly integrative guide merging classical Garbha Sanskar rituals with modern neurobiology and prenatal psychology.</p>
+            <h3 data-i18n="diff_c1_title">Vedic Wisdom + Modern Mind Science</h3>
+            <p data-i18n="diff_c1_desc">The world’s first truly integrative guide merging classical Garbha Sanskar rituals with modern neurobiology and prenatal psychology.</p>
           </div>
 
           <div class="diff-card">
             <div class="diff-icon">💖</div>
-            <h3>Born from Lived Experience</h3>
-            <p>Written not from cold academic theory, but from raw heartbreak, triumphant self-healing, and real maternal rebirth.</p>
+            <h3 data-i18n="diff_c2_title">Born from Lived Experience</h3>
+            <p data-i18n="diff_c2_desc">Written not from cold academic theory, but from raw heartbreak, triumphant self-healing, and real maternal rebirth.</p>
           </div>
 
           <div class="diff-card">
             <div class="diff-icon">📋</div>
-            <h3>Trimester-Wise &amp; Actionable</h3>
-            <p>Clear, step-by-step daily rituals, affirmations, and recipes — free from confusing medical jargon or abstract spiritual fluff.</p>
+            <h3 data-i18n="diff_c3_title">Trimester-Wise &amp; Actionable</h3>
+            <p data-i18n="diff_c3_desc">Clear, step-by-step daily rituals, affirmations, and recipes — free from confusing medical jargon or abstract spiritual fluff.</p>
           </div>
 
           <div class="diff-card">
             <div class="diff-icon">👨‍👩‍👧</div>
-            <h3>Active Partner Inclusion</h3>
-            <p>Provides fathers with an empowering, deeply purposeful role so they never feel like helpless sideline observers.</p>
+            <h3 data-i18n="diff_c4_title">Active Partner Inclusion</h3>
+            <p data-i18n="diff_c4_desc">Provides fathers with an empowering, deeply purposeful role so they never feel like helpless sideline observers.</p>
           </div>
 
           <div class="diff-card">
             <div class="diff-icon">🌍</div>
-            <h3>Universal Application</h3>
-            <p>Deeply rooted in timeless Indian heritage, yet articulated for universal practice by couples anywhere in the modern world.</p>
+            <h3 data-i18n="diff_c5_title">Universal Application</h3>
+            <p data-i18n="diff_c5_desc">Deeply rooted in timeless Indian heritage, yet articulated for universal practice by couples anywhere in the modern world.</p>
           </div>
 
         </div>
@@ -1753,9 +2322,9 @@
     <section class="benefits-section" id="benefits">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">Transformational Impact</span>
-          <h2 class="section-title">The Ripple Effect of Conscious Pregnancy</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="ben_eyebrow">Transformational Impact</span>
+          <h2 class="section-title" data-i18n="ben_title">The Ripple Effect of Conscious Pregnancy</h2>
+          <p class="section-subtitle" data-i18n="ben_subtitle">
             When you cultivate the light within, the transformation radiates through your entire lineage.
           </p>
         </div>
@@ -1766,14 +2335,14 @@
           <div class="benefit-pillar-card">
             <div class="benefit-header">
               <span class="benefit-header-icon">🌸</span>
-              <h3>For the Mother</h3>
+              <h3 data-i18n="ben_mother_title">For the Mother</h3>
             </div>
             <ul class="benefit-points">
-              <li>Unshakable emotional steadiness and freedom from prenatal anxiety.</li>
-              <li>Structured daily practices designed specifically for each trimester.</li>
-              <li>Enhanced physical vitality, hormonal balance, and restful sleep.</li>
-              <li>A profound, felt soul-connection with the baby long before birth.</li>
-              <li>Calm, empowered confidence entering labor without panic or fear.</li>
+              <li data-i18n="ben_m1">Unshakable emotional steadiness and freedom from prenatal anxiety.</li>
+              <li data-i18n="ben_m2">Structured daily practices designed specifically for each trimester.</li>
+              <li data-i18n="ben_m3">Enhanced physical vitality, hormonal balance, and restful sleep.</li>
+              <li data-i18n="ben_m4">A profound, felt soul-connection with the baby long before birth.</li>
+              <li data-i18n="ben_m5">Calm, empowered confidence entering labor without panic or fear.</li>
             </ul>
           </div>
 
@@ -1781,13 +2350,13 @@
           <div class="benefit-pillar-card">
             <div class="benefit-header">
               <span class="benefit-header-icon">🛡️</span>
-              <h3>For the Father</h3>
+              <h3 data-i18n="ben_father_title">For the Father</h3>
             </div>
             <ul class="benefit-points">
-              <li>A clearly defined, active role throughout the entire pregnancy journey.</li>
-              <li>Meaningful couple-bonding rituals that deepen intimacy and trust.</li>
-              <li>Direct voice connection with the baby through guided Garbh Samvaad.</li>
-              <li>Confidence and peace of mind as the protective anchor of the home.</li>
+              <li data-i18n="ben_f1">A clearly defined, active role throughout the entire pregnancy journey.</li>
+              <li data-i18n="ben_f2">Meaningful couple-bonding rituals that deepen intimacy and trust.</li>
+              <li data-i18n="ben_f3">Direct voice connection with the baby through guided Garbh Samvaad.</li>
+              <li data-i18n="ben_f4">Confidence and peace of mind as the protective anchor of the home.</li>
             </ul>
           </div>
 
@@ -1795,13 +2364,13 @@
           <div class="benefit-pillar-card">
             <div class="benefit-header">
               <span class="benefit-header-icon">✨</span>
-              <h3>For the Family</h3>
+              <h3 data-i18n="ben_family_title">For the Family</h3>
             </div>
             <ul class="benefit-points">
-              <li>Breaking inherited cycles of generational stress, anxiety, and trauma.</li>
-              <li>Birthing calm, emotionally secure, and intuitively attuned children.</li>
-              <li>A peaceful household atmosphere charged with positive maternal energy.</li>
-              <li>A sacred foundation for conscious, enlightened generational growth.</li>
+              <li data-i18n="ben_fam1">Breaking inherited cycles of generational stress, anxiety, and trauma.</li>
+              <li data-i18n="ben_fam2">Birthing calm, emotionally secure, and intuitively attuned children.</li>
+              <li data-i18n="ben_fam3">A peaceful household atmosphere charged with positive maternal energy.</li>
+              <li data-i18n="ben_fam4">A sacred foundation for conscious, enlightened generational growth.</li>
             </ul>
           </div>
 
@@ -1809,7 +2378,7 @@
 
         <!-- Closing Family Statement -->
         <div class="benefit-family-close">
-          <p>“Because when a woman heals herself, she heals generations.”</p>
+          <p data-i18n="ben_family_quote">“Because when a woman heals herself, she heals generations.”</p>
         </div>
       </div>
     </section>
@@ -1820,9 +2389,9 @@
     <section class="audience-section" id="who-its-for">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">Who Needs This Book?</span>
-          <h2 class="section-title">Is This Book For You?</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="aud_eyebrow">Who Needs This Book?</span>
+          <h2 class="section-title" data-i18n="aud_title">Is This Book For You?</h2>
+          <p class="section-subtitle" data-i18n="aud_subtitle">
             Whether you are dreaming of a baby or already counting down the weeks, this guide is your sanctuary.
           </p>
         </div>
@@ -1831,26 +2400,26 @@
           
           <div class="audience-card">
             <div class="audience-icon">🤰</div>
-            <h4>Expecting Mothers</h4>
-            <p>Mothers at any trimester seeking inner tranquility, relief from fear, and deep connection with their unborn child.</p>
+            <h4 data-i18n="aud_c1_title">Expecting Mothers</h4>
+            <p data-i18n="aud_c1_desc">Mothers at any trimester seeking inner tranquility, relief from fear, and deep connection with their unborn child.</p>
           </div>
 
           <div class="audience-card">
             <div class="audience-icon">🌱</div>
-            <h4>Preconception Couples</h4>
-            <p>Couples planning pregnancy who wish to purify body, mind, and energy before inviting a conscious soul.</p>
+            <h4 data-i18n="aud_c2_title">Preconception Couples</h4>
+            <p data-i18n="aud_c2_desc">Couples planning pregnancy who wish to purify body, mind, and energy before inviting a conscious soul.</p>
           </div>
 
           <div class="audience-card">
             <div class="audience-icon">🤝</div>
-            <h4>Supportive Partners</h4>
-            <p>Fathers and partners who desire genuine involvement, emotional presence, and shared spiritual rituals.</p>
+            <h4 data-i18n="aud_c3_title">Supportive Partners</h4>
+            <p data-i18n="aud_c3_desc">Fathers and partners who desire genuine involvement, emotional presence, and shared spiritual rituals.</p>
           </div>
 
           <div class="audience-card">
             <div class="audience-icon">🩺</div>
-            <h4>Birth Practitioners</h4>
-            <p>Doulas, midwives, yoga teachers, and doctors seeking a holistic, evidence-grounded resource to recommend.</p>
+            <h4 data-i18n="aud_c4_title">Birth Practitioners</h4>
+            <p data-i18n="aud_c4_desc">Doulas, midwives, yoga teachers, and doctors seeking a holistic, evidence-grounded resource to recommend.</p>
           </div>
 
         </div>
@@ -1863,9 +2432,9 @@
     <section class="testimonials-section" id="testimonials">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">Early Readers &amp; Community</span>
-          <h2 class="section-title">Words from Conscious Mothers &amp; Families</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="tst_eyebrow">Early Readers &amp; Community</span>
+          <h2 class="section-title" data-i18n="tst_title">Words from Conscious Mothers &amp; Families</h2>
+          <p class="section-subtitle" data-i18n="tst_subtitle">
             Real experiences from mothers and couples whose journeys were touched by Garbha Jyothi.
           </p>
         </div>
@@ -1876,98 +2445,45 @@
           <!-- Testimonial 1 -->
           <div class="testimonial-box">
             <div class="testimonial-quote-icon">“</div>
-            <p class="testimonial-text">
+            <p class="testimonial-text" data-i18n="tst_q1">
               <!-- PLACEHOLDER: Testimonial Quote 1 -->
               "After a previous miscarriage, fear consumed my second pregnancy. Reading Anusha’s book gave me immediate peace. The daily Garbh Samvaad practices helped me bond with my baby, and my daughter was born so calm and radiant!"
             </p>
             <div class="testimonial-author-meta">
               <div class="testimonial-stars">★★★★★</div>
-              <h4>Meera R.</h4>
-              <p>Conscious Mother, Bengaluru</p>
+              <h4 data-i18n="tst_a1_name">Meera R.</h4>
+              <p data-i18n="tst_a1_role">Conscious Mother, Bengaluru</p>
             </div>
           </div>
 
           <!-- Testimonial 2 -->
           <div class="testimonial-box">
             <div class="testimonial-quote-icon">“</div>
-            <p class="testimonial-text">
+            <p class="testimonial-text" data-i18n="tst_q2">
               <!-- PLACEHOLDER: Testimonial Quote 2 -->
               "As a husband, I used to feel helpless during clinic visits. This book gave me practical, sacred rituals to practice with my wife every evening. It transformed our marriage and our entry into parenthood."
             </p>
             <div class="testimonial-author-meta">
               <div class="testimonial-stars">★★★★★</div>
-              <h4>Karthik &amp; Pooja</h4>
-              <p>First-time Parents, Mysuru</p>
+              <h4 data-i18n="tst_a2_name">Karthik &amp; Pooja</h4>
+              <p data-i18n="tst_a2_role">First-time Parents, Mysuru</p>
             </div>
           </div>
 
           <!-- Testimonial 3 -->
           <div class="testimonial-box">
             <div class="testimonial-quote-icon">“</div>
-            <p class="testimonial-text">
+            <p class="testimonial-text" data-i18n="tst_q3">
               <!-- PLACEHOLDER: Testimonial Quote 3 -->
               "The synthesis of Vedic mantras and neuroscience is brilliant. It answered all my logical questions while nurturing my spiritual heart. Every expecting mother in Karnataka and beyond must read this!"
             </p>
             <div class="testimonial-author-meta">
               <div class="testimonial-stars">★★★★★</div>
-              <h4>Dr. Sowmya V.</h4>
-              <p>Ayurvedic Practitioner &amp; Mother</p>
+              <h4 data-i18n="tst_a3_name">Dr. Sowmya V.</h4>
+              <p data-i18n="tst_a3_role">Ayurvedic Practitioner &amp; Mother</p>
             </div>
           </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         9. FREE SAMPLE / LEAD MAGNET (Email Capture)
-         ======================================================================= -->
-    <section class="sample-section" id="free-sample">
-      <div class="container">
-        <div class="lead-magnet-card">
-          <span class="section-eyebrow">Experience The Wisdom Today</span>
-          <h2 class="section-title" style="margin-bottom: 12px;">Get a Free Chapter + Guided Meditation Audio</h2>
-          <p style="color:var(--text-white); max-width:620px; margin:0 auto 20px; font-size:1.05rem;">
-            Download the exclusive introductory chapter of <em>Garbha Jyothi</em> and receive the sacred 10-minute <strong>“Aham Jyothi Swaroopini”</strong> guided womb meditation audio directly in your inbox.
-          </p>
-
-          <!-- Email Capture Form -->
-          <form id="freeChapterForm" onsubmit="return handleSampleSubmit(event)" novalidate>
-            <div class="lead-form-grid">
-              <div>
-                <label for="sampleName" class="lead-label">Your Full Name *</label>
-                <input type="text" id="sampleName" class="lead-input" placeholder="e.g. Priyadarshini" required />
-              </div>
-
-              <div>
-                <label for="sampleEmail" class="lead-label">Email Address *</label>
-                <input type="email" id="sampleEmail" class="lead-input" placeholder="you@example.com" required />
-              </div>
-
-              <div class="form-group-full">
-                <label for="sampleStage" class="lead-label">Current Journey Stage</label>
-                <select id="sampleStage" class="lead-select">
-                  <option value="planning">Planning Conception</option>
-                  <option value="trimester-1">First Trimester (Weeks 1–12)</option>
-                  <option value="trimester-2">Second Trimester (Weeks 13–27)</option>
-                  <option value="trimester-3">Third Trimester (Weeks 28–40)</option>
-                  <option value="practitioner">Doula / Birth Practitioner / Other</option>
-                </select>
-              </div>
-
-              <div class="form-group-full">
-                <button type="submit" class="btn btn-primary lead-submit-btn">
-                  <span>📩</span> <span>Send My Free Chapter &amp; Audio</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="sampleStatusMsg" class="form-status-msg"></div>
-          </form>
-
-          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:16px;">
-            🔒 100% Privacy. Zero spam. We honor the sanctity of your inbox.
-          </p>
         </div>
       </div>
     </section>
@@ -1978,9 +2494,9 @@
     <section class="pricing-section" id="pricing">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">Choose Your Format</span>
-          <h2 class="section-title">Get Your Copy of Garbha Jyothi</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="price_eyebrow">Choose Your Format</span>
+          <h2 class="section-title" data-i18n="price_title">Get Your Copy of Garbha Jyothi</h2>
+          <p class="section-subtitle" data-i18n="price_subtitle">
             Available in Kannada &amp; English. Secure your copy today with exclusive limited launch bonuses.
           </p>
         </div>
@@ -1990,11 +2506,11 @@
           <!-- E-Book Edition -->
           <div class="pricing-card">
             <div>
-              <span class="pricing-format-tag">Digital Edition</span>
+              <span class="pricing-format-tag" data-i18n="pricing_ebook_tag">Digital Edition</span>
               <div class="pricing-header">
-                <h3>E-Book (Digital)</h3>
+                <h3 data-i18n="pricing_ebook_title">E-Book (Digital)</h3>
               </div>
-              <p style="font-size:0.9rem; color:var(--text-muted);">
+              <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="pricing_ebook_desc">
                 Instant download in PDF and Kindle formats. Read immediately on phone, tablet, or e-reader.
               </p>
               
@@ -2005,30 +2521,30 @@
               </div>
 
               <ul class="pricing-bonuses-list">
-                <li>Instant Digital Download</li>
-                <li>Searchable &amp; Interactive PDF</li>
-                <li>Printable Trimester Checklist</li>
-                <li>Audio Affirmations MP3</li>
+                <li data-i18n="pricing_ebook_b1">Instant Digital Download</li>
+                <li data-i18n="pricing_ebook_b2">Searchable &amp; Interactive PDF</li>
+                <li data-i18n="pricing_ebook_b3">Printable Trimester Checklist</li>
+                <li data-i18n="pricing_ebook_b4">Audio Affirmations MP3</li>
               </ul>
             </div>
 
             <div>
               <a href="https://notionpress.com/read/garbhajyothi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
-                <span>📱</span> <span>Get Digital Copy</span>
+                <span>📱</span> <span data-i18n="pricing_ebook_btn">Get Digital Copy</span>
               </a>
             </div>
           </div>
 
           <!-- Deluxe Paperback (Featured) -->
           <div class="pricing-card featured-offer">
-            <div class="featured-ribbon-tag">Most Popular • Special Release Offer</div>
+            <div class="featured-ribbon-tag" data-i18n="pricing_paperback_ribbon">Most Popular • Special Release Offer</div>
             
             <div>
-              <span class="pricing-format-tag">Physical Print Edition</span>
+              <span class="pricing-format-tag" data-i18n="pricing_paperback_tag">Physical Print Edition</span>
               <div class="pricing-header">
-                <h3>Deluxe Paperback</h3>
+                <h3 data-i18n="pricing_paperback_title">Deluxe Paperback</h3>
               </div>
-              <p style="font-size:0.9rem; color:var(--text-white);">
+              <p style="font-size:0.9rem; color:var(--text-white);" data-i18n="pricing_paperback_desc">
                 Beautifully crafted print edition with premium gold-foil embellishments, silky matte finish.
               </p>
               
@@ -2039,20 +2555,20 @@
               </div>
 
               <ul class="pricing-bonuses-list">
-                <li>High-Quality Hardbound-Feel Print</li>
-                <li><strong>Bonus #1:</strong> Guided Meditation Audio Pack</li>
-                <li><strong>Bonus #2:</strong> Printable 9-Month Trimester Journal</li>
-                <li><strong>Bonus #3:</strong> Exclusive Live Webinar Access</li>
-                <li>Doorstep Delivery Across India</li>
+                <li data-i18n="pricing_paperback_b1">High-Quality Hardbound-Feel Print</li>
+                <li data-i18n-html="pricing_paperback_b2"><strong>Bonus #1:</strong> Guided Meditation Audio Pack</li>
+                <li data-i18n-html="pricing_paperback_b3"><strong>Bonus #2:</strong> Printable 9-Month Trimester Journal</li>
+                <li data-i18n-html="pricing_paperback_b4"><strong>Bonus #3:</strong> Exclusive Live Webinar Access</li>
+                <li data-i18n="pricing_paperback_b5">Doorstep Delivery Across India</li>
               </ul>
             </div>
 
             <div>
               <a href="https://notionpress.com/read/garbhajyothi" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; font-size:1.05rem;">
-                <span>🛒</span> <span>Order Paperback (₹568)</span>
+                <span>🛒</span> <span data-i18n="pricing_paperback_btn">Order Paperback (₹568)</span>
               </a>
               <div style="text-align:center; margin-top:10px;">
-                <a href="https://amzn.in/d/0aCG8naq" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright); font-size:0.86rem; text-decoration:underline;">
+                <a href="https://amzn.in/d/0aCG8naq" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright); font-size:0.86rem; text-decoration:underline;" data-i18n="pricing_paperback_amz">
                   Or buy on Amazon &rarr;
                 </a>
               </div>
@@ -2060,13 +2576,14 @@
           </div>
 
           <!-- Complete Holistic Bundle -->
-          <div class="pricing-card">
+          <div class="pricing-card coming-soon-card">
             <div>
-              <span class="pricing-format-tag">Comprehensive Bundle</span>
+              <span class="pricing-format-tag" data-i18n="pricing_bundle_tag">Comprehensive Bundle</span>
+              <div class="coming-soon-badge" data-i18n="badge_coming_soon">🔜 Coming Soon</div>
               <div class="pricing-header">
-                <h3>The Sacred Journey Kit</h3>
+                <h3 data-i18n="pricing_bundle_title">The Sacred Journey Kit</h3>
               </div>
-              <p style="font-size:0.9rem; color:var(--text-muted);">
+              <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="pricing_bundle_desc">
                 Deluxe Paperback + E-Book + Full Audiobook narration + 1:1 Orientation Call voucher.
               </p>
               
@@ -2077,24 +2594,24 @@
               </div>
 
               <ul class="pricing-bonuses-list">
-                <li>Physical Book + Instant Digital E-Book</li>
-                <li>Complete 5-Hour Audiobook Narration</li>
-                <li>Full Suite of 10 Guided Meditations</li>
-                <li>15-Minute Guidance Session Voucher</li>
+                <li data-i18n="pricing_bundle_b1">Physical Book + Instant Digital E-Book</li>
+                <li data-i18n="pricing_bundle_b2">Complete 5-Hour Audiobook Narration</li>
+                <li data-i18n="pricing_bundle_b3">Full Suite of 10 Guided Meditations</li>
+                <li data-i18n="pricing_bundle_b4">15-Minute Guidance Session Voucher</li>
               </ul>
             </div>
 
             <div>
-              <a href="https://notionpress.com/read/garbhajyothi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
-                <span>🎁</span> <span>Get Complete Kit</span>
-              </a>
+              <button type="button" class="btn btn-secondary" style="width:100%; opacity:0.65; cursor:not-allowed;" disabled>
+                <span>⏳</span> <span data-i18n="pricing_btn_bundle">Coming Soon</span>
+              </button>
             </div>
           </div>
 
         </div>
 
         <!-- Launch Urgency Banner -->
-        <div class="pricing-urgency-banner">
+        <div class="pricing-urgency-banner" data-i18n-html="pricing_urgency">
           ⏳ <strong>Limited Launch Window Offer:</strong> Special introductory pricing with coupon <code>GJANU111</code> is available only for the first 20 registrations!
         </div>
       </div>
@@ -2106,9 +2623,9 @@
     <section class="faq-section" id="faq">
       <div class="container">
         <div class="text-center">
-          <span class="section-eyebrow">Clear Answers</span>
-          <h2 class="section-title">Frequently Asked Questions</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="faq_eyebrow">Clear Answers</span>
+          <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+          <p class="section-subtitle" data-i18n="faq_subtitle">
             Everything you need to know about the book, practices, and integration with your pregnancy care.
           </p>
         </div>
@@ -2117,32 +2634,32 @@
           
           <!-- FAQ 1 -->
           <details class="faq-item" open>
-            <summary class="faq-question">Is this safe for a high-risk pregnancy?</summary>
-            <div class="faq-answer">
+            <summary class="faq-question" data-i18n="faq_q1">Is this safe for a high-risk pregnancy?</summary>
+            <div class="faq-answer" data-i18n-html="faq_a1">
               <strong>Absolutely, yes.</strong> <em>Garbha Jyothi</em> is designed as a gentle, complementary emotional and spiritual sanctuary that works alongside medical care — <strong>never as a replacement</strong> for your obstetrician’s protocols. The breathing, meditative, and affirmative rituals reduce physiological cortisol (stress hormone) levels, creating a calmer internal environment for both you and your baby. Always consult your healthcare provider regarding any dietary or physical adjustments.
             </div>
           </details>
 
           <!-- FAQ 2 -->
           <details class="faq-item">
-            <summary class="faq-question">I am already in my 2nd or 3rd trimester — can I still start?</summary>
-            <div class="faq-answer">
+            <summary class="faq-question" data-i18n="faq_q2">I am already in my 2nd or 3rd trimester — can I still start?</summary>
+            <div class="faq-answer" data-i18n-html="faq_a2">
               <strong>Yes, immediately!</strong> While the book covers the entire continuum from preconception, it is structured modularly. If you are in your second or third trimester, you can immediately dive into the active <em>Garbh Samvaad</em>, raga sound therapy, and birth preparation visualizations. Even a few weeks of conscious womb connection brings immense calm and deep bonding before labor.
             </div>
           </details>
 
           <!-- FAQ 3 -->
           <details class="faq-item">
-            <summary class="faq-question">Is this book only for a specific religion or belief system?</summary>
-            <div class="faq-answer">
+            <summary class="faq-question" data-i18n="faq_q3">Is this book only for a specific religion or belief system?</summary>
+            <div class="faq-answer" data-i18n-html="faq_a3">
               <strong>No. It is universally applicable to all parents.</strong> While the practices are rooted in the ancient Indian heritage of <em>Garbha Sanskar</em>, the foundational principles — conscious womb communication, stress reduction, mindful intention-setting, maternal sound stimulation, and loving couple support — are universal human sciences that benefit every mother and child regardless of faith.
             </div>
           </details>
 
           <!-- FAQ 4 -->
           <details class="faq-item">
-            <summary class="faq-question">What languages is the book available in?</summary>
-            <div class="faq-answer">
+            <summary class="faq-question" data-i18n="faq_q4">What languages is the book available in?</summary>
+            <div class="faq-answer" data-i18n-html="faq_a4">
               The book is published in <strong>lucid, heart-touching Kannada (ಗರ್ಭಜ್ಯೋತಿ)</strong> as well as <strong>English</strong>. You can choose your preferred language edition during checkout on NotionPress or Amazon.
             </div>
           </details>
@@ -2156,25 +2673,25 @@
          ======================================================================= -->
     <section class="closing-section" id="closing">
       <div class="container">
-        <span class="section-eyebrow">Your Sacred Awakening</span>
+        <span class="section-eyebrow" data-i18n="closing_eyebrow">Your Sacred Awakening</span>
         
-        <div class="mantra-banner gradient-gold-text">
+        <div class="mantra-banner gradient-gold-text" data-i18n="closing_mantra">
           “Aham Jyothi Swaroopini — I am Light Incarnate”
         </div>
 
-        <p class="closing-line">
+        <p class="closing-line" data-i18n="closing_line">
           Your womb is not merely a biological space — it is a sacred temple that illuminates the future of our world. Step forward today from fear into radiant faith.
         </p>
 
         <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
           <a href="#pricing" class="btn btn-primary" style="font-size: 1.15rem; padding: 16px 40px;">
-            <span>🪔</span> <span>Get Your Copy of Garbha Jyothi</span>
+            <span>🪔</span> <span data-i18n="closing_cta_btn">Get Your Copy of Garbha Jyothi</span>
           </a>
         </div>
 
         <div style="margin-top: 35px;">
           <a href="https://www.garbhajyothi.com/" style="color:var(--text-muted); font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-            <span>&larr;</span> <span>Return to Garbha Jyothi Movement Homepage</span>
+            <span>&larr;</span> <span data-i18n="closing_return_home">Return to Garbha Jyothi Movement Homepage</span>
           </a>
         </div>
       </div>
@@ -2184,17 +2701,577 @@
   <!-- Footer -->
   <footer class="book-footer">
     <div class="container">
-      <p style="margin-bottom: 8px;">
+      <p style="margin-bottom: 8px;" data-i18n-html="footer_copy">
         &copy; <strong>Garbha Jyothi™</strong> — Light from the Womb to the World. Written by <strong>Anusha C G</strong>.
       </p>
-      <p style="font-size:0.8rem; color:rgba(209, 184, 157, 0.5);">
+      <p style="font-size:0.8rem; color:rgba(209, 184, 157, 0.5);" data-i18n="footer_disclaimer">
         All rights reserved. Disclaimer: The information and meditative practices in this book are designed for educational and emotional wellness support and are not intended to replace licensed medical or obstetric advice.
       </p>
     </div>
   </footer>
 
-  <!-- Lead Capture Script -->
+  <!-- Scripts: Lead Capture & Bilingual Translation System -->
   <script>
+    // =========================================================================
+    // TRANSLATIONS DICTIONARY (EN / KN)
+    // =========================================================================
+    var bookTranslations = {
+      en: {
+        brand_tagline: "Light from the Womb to the World",
+        nav_main_site: "Main Site",
+        nav_get_book: "Get The Book",
+
+        // Featured Book Showcase Hero
+        book_milestone_badge: "40+ COPIES SOLD BEFORE OFFICIAL LAUNCH • RELEASE OFFER ₹568 ONLY",
+        book_card_badge: "Release Offer",
+        book_rating_text: "40+ Early Copies Booked • 100% Love",
+        book_pretitle: "✨ A Sacred Milestone • Official Book Launch ✨",
+        book_title: "GARBHA JYOTHI — A Sacred Milestone!",
+        book_written_by: "Written with Love & Devotion by",
+        book_highlight_quote: "“Garbha Jyothi — Your Companion from Fear to Faith in Your Womb Journey.” 🪔✨",
+        book_body1: "Over <strong>40+ copies</strong> of <strong>“Garbha Jyothi”</strong> were sold before the official launch! I am deeply indebted to your love, faith, and blessings. ❤️🙏",
+        book_body2: "For the first time in Kannada, a sacred book dedicated <em>exclusively to couples planning conception and pregnancy</em> — a concise guide preparing not just the body, but also the <strong>mind and soul</strong>.",
+        book_mrp_text: "MRP: ₹799",
+        book_price_text: "₹568",
+        book_save_text: "Release Offer: ₹231 OFF",
+        book_urgency_text: "⚡ Special Offer for First 20 Orders Only! (Limited Launch Window)",
+        coupon_label: "NotionPress Coupon Code",
+        coupon_copy_btn: "Copy Code",
+        btn_notionpress: "Order on NotionPress (Code: GJANU111)",
+        btn_amazon: "Shop on Amazon",
+        btn_questions: "Product Questions? Ask on Amazon",
+        feat_f1_title: "Mind & Body Preparation",
+        feat_f1_desc: "Purifying body, emotions, and subtle energy field prior to conception.",
+        feat_f2_title: "Vedic Wisdom + Mind Science",
+        feat_f2_desc: "A rare synthesis of thousands of years of Vedic Garbh Sanskar and neuroscience.",
+        feat_f3_title: "From Fear to Radiant Faith",
+        feat_f3_desc: "Healing past miscarriage grief and pregnancy anxiety with unwavering confidence.",
+        feat_f4_title: "Clear Practical Handbook",
+        feat_f4_desc: "A concise, practical daily guide easily embraced by modern couples.",
+
+        // Problem
+        prob_eyebrow: "The Unspoken Reality",
+        prob_title: "Pregnancy Prepares Your Body.<br>Who Prepares Your Mind &amp; Soul?",
+        prob_subtitle: "Modern pregnancy is filled with endless medical scans, prescriptions, and physical checklists. Yet, the emotional state of the mother — which shapes the baby's developing nervous system — is left completely unattended.",
+        prob_p1_title: "Unaddressed Prenatal Anxiety & Fear",
+        prob_p1_desc: "Mothers carry silent worries about labor, past miscarriages, or parental adequacy without structured guidance to release emotional trauma.",
+        prob_p2_title: "The Disconnect Between Mother & Womb",
+        prob_p2_desc: "Busy schedules and clinical routines often turn pregnancy into a waiting period rather than a deeply conscious daily bond with the unborn child.",
+        prob_p3_title: "Inherited Generational Stress Patterns",
+        prob_p3_desc: "Unconscious familial fears and ancestral stresses get passed down simply because no one showed us the sacred tools to break the cycle.",
+        prob_p4_title: "Partners Left as Helpless Bystanders",
+        prob_p4_desc: "Fathers and partners often feel excluded or unsure of how to actively participate in nurturing the life blossoming inside the womb.",
+
+        // Author
+        author_eyebrow: "Meet The Author",
+        author_title: "Anusha C G",
+        author_role: "Founder, Garbha Jyothi™ & Conscious Motherhood Guide",
+        author_quote: "“In the silence of heartbreak, I discovered that creation begins long before birth — in the conscious energy of the womb.”",
+        author_p1: "Six months into marriage, Anusha experienced the devastating loss of a heartbeat — a heartbreak that shattered her physically, mentally, and emotionally. Refusing to let grief define her destiny, she embarked on an intensive quest into the ancient Vedic science of <em>Garbha Sanskar</em>.",
+        author_p2: "For three months, she systematically healed her body, quieted her nervous system, and realigned her spirit. When she conceived again, she did not just carry a pregnancy; she carried pure consciousness. Through daily <em>Garbh Samvaad</em> (womb dialogue), she spoke to her baby daily. During labor, when she whispered <em>“We are safe,”</em> her baby listened and arrived in serene, radiant peace.",
+        author_p3: "That sacred rebirth gave rise to <strong>Garbha Jyothi™</strong>. Today, Anusha has guided thousands of expectant mothers and couples to transition from fear to faith — turning womb-light into world-light.",
+
+        // What's Inside
+        inside_eyebrow: "A Complete 9-Month Roadmap",
+        inside_title: "What’s Inside The Book",
+        inside_subtitle: "A practical, trimester-by-trimester companion that guides your daily routine from early conception to conscious birth.",
+        tri1_phase: "Phase 01 • Weeks 1–12",
+        tri1_title: "Trimester One<br><span class=\"gradient-gold-text\">Rooting the Light</span>",
+        tri1_li1: "<strong>Sankalpa:</strong> Setting conscious maternal intentions &amp; energy alignment.",
+        tri1_li2: "<strong>Ayurvedic Diet Reset:</strong> Soothing nausea and nourishing the cellular womb temple.",
+        tri1_li3: "<strong>Nervous System Grounding:</strong> Easing early anxiety and emotional volatility.",
+        tri1_li4: "<strong>Sacred Rest:</strong> Honoring the delicate early weeks of cellular creation.",
+        tri1_focus: "Focus: Foundation, Safety & Cellular Nourishment",
+
+        tri2_phase: "Phase 02 • Weeks 13–27",
+        tri2_title: "Trimester Two<br><span class=\"gradient-gold-text\">Nurturing the Glow</span>",
+        tri2_li1: "<strong>Garbh Samvaad:</strong> Daily structured speaking &amp; heart-connection rituals with the baby.",
+        tri2_li2: "<strong>Mantra &amp; Ragas:</strong> Sound therapy to stimulate cognitive &amp; sensory neural pathways.",
+        tri2_li3: "<strong>Couple Bonding:</strong> Bringing the father into daily touch, voice, and prayer rituals.",
+        tri2_li4: "<strong>Chakra Harmonization:</strong> Emotional clearing of maternal lineage blockages.",
+        tri2_focus: "Focus: Active Dialogue, Shared Love & Brain Stimulation",
+
+        tri3_phase: "Phase 03 • Weeks 28–40",
+        tri3_title: "Trimester Three<br><span class=\"gradient-gold-text\">Welcoming the Flame</span>",
+        tri3_li1: "<strong>Birth Visualizations:</strong> Replacing labor fear with sacred birth trust.",
+        tri3_li2: "<strong>Pranayama for Birth:</strong> Rhythmic breathing practices for smooth, serene labor.",
+        tri3_li3: "<strong>Garbh Samvaad for Labor:</strong> Guiding your baby to rotate and descend calmly.",
+        tri3_li4: "<strong>Postpartum Orientation:</strong> 40-day golden window for mother’s rejuvenation.",
+        tri3_focus: "Focus: Fear Release, Gentle Birthing & Postnatal Light",
+
+        inside_science: "🔬 <strong>The Integrative Promise:</strong> Every single practice in this book pairs timeless Vedic wisdom with the latest neuroscience, epigenetics, and prenatal psychology behind why it works.",
+
+        // Why Different
+        diff_eyebrow: "Beyond Ordinary Parenting Books",
+        diff_title: "Why This Book is Different",
+        diff_subtitle: "Most books tell you what happens to your uterus. This book teaches you how to awaken the consciousness of your child.",
+        diff_c1_title: "Vedic Wisdom + Modern Mind Science",
+        diff_c1_desc: "The world’s first truly integrative guide merging classical Garbha Sanskar rituals with modern neurobiology and prenatal psychology.",
+        diff_c2_title: "Born from Lived Experience",
+        diff_c2_desc: "Written not from cold academic theory, but from raw heartbreak, triumphant self-healing, and real maternal rebirth.",
+        diff_c3_title: "Trimester-Wise & Actionable",
+        diff_c3_desc: "Clear, step-by-step daily rituals, affirmations, and recipes — free from confusing medical jargon or abstract spiritual fluff.",
+        diff_c4_title: "Active Partner Inclusion",
+        diff_c4_desc: "Provides fathers with an empowering, deeply purposeful role so they never feel like helpless sideline observers.",
+        diff_c5_title: "Universal Application",
+        diff_c5_desc: "Deeply rooted in timeless Indian heritage, yet articulated for universal practice by couples anywhere in the modern world.",
+
+        // Benefits
+        ben_eyebrow: "Transformational Impact",
+        ben_title: "The Ripple Effect of Conscious Pregnancy",
+        ben_subtitle: "When you cultivate the light within, the transformation radiates through your entire lineage.",
+        ben_mother_title: "For the Mother",
+        ben_m1: "Unshakable emotional steadiness and freedom from prenatal anxiety.",
+        ben_m2: "Structured daily practices designed specifically for each trimester.",
+        ben_m3: "Enhanced physical vitality, hormonal balance, and restful sleep.",
+        ben_m4: "A profound, felt soul-connection with the baby long before birth.",
+        ben_m5: "Calm, empowered confidence entering labor without panic or fear.",
+        ben_father_title: "For the Father",
+        ben_f1: "A clearly defined, active role throughout the entire pregnancy journey.",
+        ben_f2: "Meaningful couple-bonding rituals that deepen intimacy and trust.",
+        ben_f3: "Direct voice connection with the baby through guided Garbh Samvaad.",
+        ben_f4: "Confidence and peace of mind as the protective anchor of the home.",
+        ben_family_title: "For the Family",
+        ben_fam1: "Breaking inherited cycles of generational stress, anxiety, and trauma.",
+        ben_fam2: "Birthing calm, emotionally secure, and intuitively attuned children.",
+        ben_fam3: "A peaceful household atmosphere charged with positive maternal energy.",
+        ben_fam4: "A sacred foundation for conscious, enlightened generational growth.",
+        ben_family_quote: "“Because when a woman heals herself, she heals generations.”",
+
+        // Who It's For
+        aud_eyebrow: "Who Needs This Book?",
+        aud_title: "Is This Book For You?",
+        aud_subtitle: "Whether you are dreaming of a baby or already counting down the weeks, this guide is your sanctuary.",
+        aud_c1_title: "Expecting Mothers",
+        aud_c1_desc: "Mothers at any trimester seeking inner tranquility, relief from fear, and deep connection with their unborn child.",
+        aud_c2_title: "Preconception Couples",
+        aud_c2_desc: "Couples planning pregnancy who wish to purify body, mind, and energy before inviting a conscious soul.",
+        aud_c3_title: "Supportive Partners",
+        aud_c3_desc: "Fathers and partners who desire genuine involvement, emotional presence, and shared spiritual rituals.",
+        aud_c4_title: "Birth Practitioners",
+        aud_c4_desc: "Doulas, midwives, yoga teachers, and doctors seeking a holistic, evidence-grounded resource to recommend.",
+
+        // Testimonials
+        tst_eyebrow: "Early Readers & Community",
+        tst_title: "Words from Conscious Mothers & Families",
+        tst_subtitle: "Real experiences from mothers and couples whose journeys were touched by Garbha Jyothi.",
+        tst_q1: "\"After a previous miscarriage, fear consumed my second pregnancy. Reading Anusha’s book gave me immediate peace. The daily Garbh Samvaad practices helped me bond with my baby, and my daughter was born so calm and radiant!\"",
+        tst_a1_name: "Meera R.",
+        tst_a1_role: "Conscious Mother, Bengaluru",
+        tst_q2: "\"As a husband, I used to feel helpless during clinic visits. This book gave me practical, sacred rituals to practice with my wife every evening. It transformed our marriage and our entry into parenthood.\"",
+        tst_a2_name: "Karthik & Pooja",
+        tst_a2_role: "First-time Parents, Mysuru",
+        tst_q3: "\"The synthesis of Vedic mantras and neuroscience is brilliant. It answered all my logical questions while nurturing my spiritual heart. Every expecting mother in Karnataka and beyond must read this!\"",
+        tst_a3_name: "Dr. Sowmya V.",
+        tst_a3_role: "Ayurvedic Practitioner & Mother",
+
+        // Sample Lead Magnet
+        sample_eyebrow: "Experience The Wisdom Today",
+        sample_title: "Get a Free Chapter + Guided Meditation Audio",
+        sample_desc: "Download the exclusive introductory chapter of <em>Garbha Jyothi</em> and receive the sacred 10-minute <strong>“Aham Jyothi Swaroopini”</strong> guided womb meditation audio directly in your inbox.",
+        sample_lbl_name: "Your Full Name *",
+        sample_lbl_email: "Email Address *",
+        sample_lbl_stage: "Current Journey Stage",
+        stage_opt_planning: "Planning Conception",
+        stage_opt_tri1: "First Trimester (Weeks 1–12)",
+        stage_opt_tri2: "Second Trimester (Weeks 13–27)",
+        stage_opt_tri3: "Third Trimester (Weeks 28–40)",
+        stage_opt_practitioner: "Doula / Birth Practitioner / Other",
+        sample_btn: "Send My Free Chapter & Audio",
+        sample_privacy: "🔒 100% Privacy. Zero spam. We honor the sanctity of your inbox.",
+
+        // Pricing
+        price_eyebrow: "Choose Your Format",
+        price_title: "Get Your Copy of Garbha Jyothi",
+        price_subtitle: "Available in Kannada & English. Secure your copy today with exclusive limited launch bonuses.",
+        pricing_ebook_tag: "Digital Edition",
+        pricing_ebook_title: "E-Book (Digital)",
+        pricing_ebook_desc: "Instant download in PDF and Kindle formats. Read immediately on phone, tablet, or e-reader.",
+        pricing_ebook_b1: "Instant Digital Download",
+        pricing_ebook_b2: "Searchable & Interactive PDF",
+        pricing_ebook_b3: "Printable Trimester Checklist",
+        pricing_ebook_b4: "Audio Affirmations MP3",
+        pricing_ebook_btn: "Get Digital Copy",
+
+        pricing_paperback_ribbon: "Most Popular • Special Release Offer",
+        pricing_paperback_tag: "Physical Print Edition",
+        pricing_paperback_title: "Deluxe Paperback",
+        pricing_paperback_desc: "Beautifully crafted print edition with premium gold-foil embellishments, silky matte finish.",
+        pricing_paperback_b1: "High-Quality Hardbound-Feel Print",
+        pricing_paperback_b2: "<strong>Bonus #1:</strong> Guided Meditation Audio Pack",
+        pricing_paperback_b3: "<strong>Bonus #2:</strong> Printable 9-Month Trimester Journal",
+        pricing_paperback_b4: "<strong>Bonus #3:</strong> Exclusive Live Webinar Access",
+        pricing_paperback_b5: "Doorstep Delivery Across India",
+        pricing_paperback_btn: "Order Paperback (₹568)",
+        pricing_paperback_amz: "Or buy on Amazon →",
+
+        pricing_bundle_tag: "Comprehensive Bundle",
+        badge_coming_soon: "🔜 Coming Soon",
+        pricing_bundle_title: "The Sacred Journey Kit",
+        pricing_bundle_desc: "Deluxe Paperback + E-Book + Full Audiobook narration + 1:1 Orientation Call voucher.",
+        pricing_bundle_b1: "Physical Book + Instant Digital E-Book",
+        pricing_bundle_b2: "Complete 5-Hour Audiobook Narration",
+        pricing_bundle_b3: "Full Suite of 10 Guided Meditations",
+        pricing_bundle_b4: "15-Minute Guidance Session Voucher",
+        pricing_btn_bundle: "Coming Soon",
+        pricing_urgency: "⏳ <strong>Limited Launch Window Offer:</strong> Special introductory pricing with coupon <code>GJANU111</code> is available only for the first 20 registrations!",
+
+        // FAQ
+        faq_eyebrow: "Clear Answers",
+        faq_title: "Frequently Asked Questions",
+        faq_subtitle: "Everything you need to know about the book, practices, and integration with your pregnancy care.",
+        faq_q1: "Is this safe for a high-risk pregnancy?",
+        faq_a1: "<strong>Absolutely, yes.</strong> <em>Garbha Jyothi</em> is designed as a gentle, complementary emotional and spiritual sanctuary that works alongside medical care — <strong>never as a replacement</strong> for your obstetrician’s protocols. The breathing, meditative, and affirmative rituals reduce physiological cortisol (stress hormone) levels, creating a calmer internal environment for both you and your baby. Always consult your healthcare provider regarding any dietary or physical adjustments.",
+        faq_q2: "I am already in my 2nd or 3rd trimester — can I still start?",
+        faq_a2: "<strong>Yes, immediately!</strong> While the book covers the entire continuum from preconception, it is structured modularly. If you are in your second or third trimester, you can immediately dive into the active <em>Garbh Samvaad</em>, raga sound therapy, and birth preparation visualizations. Even a few weeks of conscious womb connection brings immense calm and deep bonding before labor.",
+        faq_q3: "Is this book only for a specific religion or belief system?",
+        faq_a3: "<strong>No. It is universally applicable to all parents.</strong> While the practices are rooted in the ancient Indian heritage of <em>Garbha Sanskar</em>, the foundational principles — conscious womb communication, stress reduction, mindful intention-setting, maternal sound stimulation, and loving couple support — are universal human sciences that benefit every mother and child regardless of faith.",
+        faq_q4: "What languages is the book available in?",
+        faq_a4: "The book is published in <strong>lucid, heart-touching Kannada (ಗರ್ಭಜ್ಯೋತಿ)</strong> as well as <strong>English</strong>. You can choose your preferred language edition during checkout on NotionPress or Amazon.",
+
+        // Closing & Footer
+        closing_eyebrow: "Your Sacred Awakening",
+        closing_mantra: "“Aham Jyothi Swaroopini — I am Light Incarnate”",
+        closing_line: "Your womb is not merely a biological space — it is a sacred temple that illuminates the future of our world. Step forward today from fear into radiant faith.",
+        closing_cta_btn: "Get Your Copy of Garbha Jyothi",
+        closing_return_home: "Return to Garbha Jyothi Movement Homepage",
+        footer_copy: "&copy; <strong>Garbha Jyothi™</strong> — Light from the Womb to the World. Written by <strong>Anusha C G</strong>.",
+        footer_disclaimer: "All rights reserved. Disclaimer: The information and meditative practices in this book are designed for educational and emotional wellness support and are not intended to replace licensed medical or obstetric advice."
+      },
+
+      kn: {
+        brand_tagline: "ಗರ್ಭದಿಂದ ಜಗತ್ತಿಗೆ ಬೆಳಕು",
+        nav_main_site: "ಮುಖ್ಯ ವೆಬ್‌ಸೈಟ್",
+        nav_get_book: "ಪುಸ್ತಕ ಪಡೆಯಿರಿ",
+
+        // Featured Book Showcase Hero
+        book_milestone_badge: "40+ ಪ್ರತಿಗಳು ಮುಂಗಡ ಮಾರಾಟವಾಗಿವೆ • ಬಿಡುಗಡೆ ಕೊಡುಗೆ ₹568 ಮಾತ್ರ",
+        book_card_badge: "ಬಿಡುಗಡೆ ಕೊಡುಗೆ",
+        book_rating_text: "40+ ಆರಂಭಿಕ ಪ್ರತಿಗಳು ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿವೆ • 100% ಪ್ರೀತಿ",
+        book_pretitle: "✨ ಕನ್ನಡದಲ್ಲಿ ಒಂದು ಪವಿತ್ರ ಮೈಲಿಗಲ್ಲು ✨",
+        book_title: "ಗರ್ಭಜ್ಯೋತಿ — ಒಂದು ಹೊಸ ಮೈಲಿಗಲ್ಲು!",
+        book_written_by: "ಪ್ರೀತಿ ಮತ್ತು ಭಕ್ತಿಯಿಂದ ರಚಿಸಿದವರು:",
+        book_highlight_quote: "“ಗರ್ಭಜ್ಯೋತಿ — ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ ನಿಮ್ಮ ಗರ್ಭಯಾತ್ರೆಯ ಸಂಗಾತಿ.” 🪔✨",
+        book_body1: "ನನ್ನ ಕನ್ನಡ ಪುಸ್ತಕ <strong>“ಗರ್ಭಜ್ಯೋತಿ”</strong> ಲೋಕಾರ್ಪಣೆಯಾಗುವ ಮೊದಲೇ <strong>40+ ಪ್ರತಿಗಳು ಮಾರಾಟವಾಗಿವೆ!</strong> ನಿಮ್ಮ ಪ್ರೀತಿ, ನಂಬಿಕೆ ಮತ್ತು ವಿಶ್ವಾಸಕ್ಕೆ ನಾನು ಚಿರಋಣಿ. ❤️🙏",
+        book_body2: "ಕನ್ನಡದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ, <em>ಗರ್ಭಧಾರಣೆಗೆ ಪ್ರಯತ್ನಿಸುವವರಿಗೆ ಮಾತ್ರ</em> ಸಮರ್ಪಿತವಾದ ಈ ಪುಸ್ತಕವು ಕೇವಲ ದೇಹವನ್ನಷ್ಟೇ ಅಲ್ಲ — <strong>ಮನಸ್ಸು ಮತ್ತು ಆತ್ಮವನ್ನೂ ಗರ್ಭಧಾರಣೆಗೆ ಸಿದ್ಧಪಡಿಸುವ ಸಂಕ್ಷಿಪ್ತ ಮಾರ್ಗದರ್ಶಿ.</strong>",
+        book_mrp_text: "ಮೂಲ ಬೆಲೆ: ₹799",
+        book_price_text: "₹568",
+        book_save_text: "ಬಿಡುಗಡೆ ಕೊಡುಗೆ: ₹231 ರಿಯಾಯಿತಿ",
+        book_urgency_text: "⚡ ಮೊದಲ 20 ನೋಂದಣಿಗಳಿಗೆ ಮಾತ್ರ ಈ ವಿಶೇಷ ಕೊಡುಗೆ! (Limited to First 20 Orders)",
+        coupon_label: "ನೋಷನ್‌ಪ್ರೆಸ್ ಕೂಪನ್ ಕೋಡ್",
+        coupon_copy_btn: "ಕೋಡ್ ನಕಲಿಸಿ",
+        btn_notionpress: "ನೋಷನ್‌ಪ್ರೆಸ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ (Code: GJANU111)",
+        btn_amazon: "ಅಮೆಜಾನ್‌ನಲ್ಲಿ ಖರೀದಿಸಿ",
+        btn_questions: "ಉತ್ಪನ್ನದ ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ಅಮೆಜಾನ್‌ನಲ್ಲಿ ಕೇಳಿ",
+        feat_f1_title: "ಮನಸ್ಸು ಮತ್ತು ದೇಹದ ಸಿದ್ಧತೆ",
+        feat_f1_desc: "ಗರ್ಭಧಾರಣೆಗೆ ಮುನ್ನ ದೇಹ, ಭಾವನೆ ಮತ್ತು ಶಕ್ತಿ ಕ್ಷೇತ್ರವನ್ನು ಶುದ್ಧೀಕರಿಸುವ ಮಾರ್ಗ.",
+        feat_f2_title: "ಪ್ರಾಚೀನ ಗರ್ಭ ಸಂಸ್ಕಾರ + ವಿಜ್ಞಾನ",
+        feat_f2_desc: "ಸಾವಿರಾರು ವರ್ಷಗಳ ವೈದಿಕ ಜ್ಞಾನ ಮತ್ತು ಆಧುನಿಕ ನರವಿಜ್ಞಾನದ ಅಪೂರ್ವ ಸಂಗಮ.",
+        feat_f3_title: "ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ",
+        feat_f3_desc: "ಹಿಂದಿನ ನಷ್ಟದ ನೋವು, ಗರ್ಭಧಾರಣೆಯ ಆತಂಕ ಕಳೆದು ಸಕಾರಾತ್ಮಕ ವಿಶ್ವಾಸ ಮೂಡಿಸುತ್ತದೆ.",
+        feat_f4_title: "ಸ್ಪಷ್ಟ ಕನ್ನಡ ಕೈಪಿಡಿ",
+        feat_f4_desc: "ದಂಪತಿಗಳಿಗೆ ಸುಲಭವಾಗಿ ಅಳವಡಿಸಿಕೊಳ್ಳಬಹುದಾದ ಸಂಕ್ಷಿಪ್ತ ಹಾಗೂ ಪ್ರಾಯೋಗಿಕ ಪುಸ್ತಕ.",
+
+        // Problem
+        prob_eyebrow: "ಹೇಳಲಾಗದ ವಾಸ್ತವ",
+        prob_title: "ಗರ್ಭಧಾರಣೆಯು ದೇಹವನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ.<br>ಮನಸ್ಸು ಮತ್ತು ಆತ್ಮವನ್ನು ಯಾರು ಸಿದ್ಧಪಡಿಸುತ್ತಾರೆ?",
+        prob_subtitle: "ಆಧುನಿಕ ಗರ್ಭಾವಸ್ಥೆಯು ಅಂತ್ಯವಿಲ್ಲದ ವೈದ್ಯಕೀಯ ಪರೀಕ್ಷೆಗಳು ಮತ್ತು ಔಷಧಿಗಳಿಂದ ತುಂಬಿದೆ. ಆದರೆ ತಾಯಿಯ ಭಾವನಾತ್ಮಕ ಸ್ಥಿತಿಯನ್ನು - ಇದು ಮಗುವಿನ ನರಮಂಡಲವನ್ನು ರೂಪಿಸುತ್ತದೆ - ಸಂಪೂರ್ಣವಾಗಿ ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ.",
+        prob_p1_title: "ಗರ್ಭಾವಸ್ಥೆಯ ಆತಂಕ ಮತ್ತು ಭಯ",
+        prob_p1_desc: "ಹೆರಿಗೆಯ ಭಯ, ಹಿಂದಿನ ಗರ್ಭಪಾತ ಅಥವಾ ಪೋಷಕರಾಗುವ ಆತಂಕಗಳನ್ನು ಬಿಡುಗಡೆ ಮಾಡಲು ಸರಿಯಾದ ಮಾರ್ಗದರ್ಶನವಿಲ್ಲದೆ ತಾಯಂದಿರು ಮೌನವಾಗಿ ನರಳುತ್ತಾರೆ.",
+        prob_p2_title: "ತಾಯಿ ಮತ್ತು ಗರ್ಭದ ನಡುವಿನ ಅಂತರ",
+        prob_p2_desc: "ದೈನಂದಿನ ಒತ್ತಡ ಮತ್ತು ವೈದ್ಯಕೀಯ ತಪಾಸಣೆಗಳು ಗರ್ಭಾವಸ್ಥೆಯನ್ನು ಕೇವಲ ಕಾಯುವ ಸಮಯವನ್ನಾಗಿ ಮಾಡುತ್ತವೆ, ಮಗುವಿನೊಂದಿಗೆ ಆಳವಾದ ಸಂಪರ್ಕ ಸಾಧಿಸಲು ಬಿಡುವುದಿಲ್ಲ.",
+        prob_p3_title: "ಪೀಳಿಗೆಯಿಂದ ಬಂದ ಒತ್ತಡದ ಮಾದರಿಗಳು",
+        prob_p3_desc: "ಕುಟುಂಬದ ಆತಂಕಗಳು ಮತ್ತು ಒತ್ತಡಗಳು ಮುಂದುವರಿಯುತ್ತವೆ ಏಕೆಂದರೆ ಆ ಚಕ್ರವನ್ನು ಮುರಿಯುವ ಪವಿತ್ರ ಮಾರ್ಗಗಳನ್ನು ಯಾರೂ ನಮಗೆ ಕಲಿಸಿಲ್ಲ.",
+        prob_p4_title: "ಪತಿಯ ಅಸಹಾಯಕತೆ",
+        prob_p4_desc: "ಗರ್ಭದಲ್ಲಿ ಬೆಳೆಯುತ್ತಿರುವ ಜೀವವನ್ನು ಪೋಷಿಸುವಲ್ಲಿ ಹೇಗೆ ಭಾಗವಹಿಸಬೇಕೆಂದು ತಿಳಿಯದೆ ತಂದೆಯು ಕೇವಲ ಹೊರಗಿನವರಂತೆ ಉಳಿಯುತ್ತಾರೆ.",
+
+        // Author
+        author_eyebrow: "ಲೇಖಕಿಯ ಪರಿಚಯ",
+        author_title: "ಅನುಷಾ ಸಿ ಜಿ",
+        author_role: "ಸಂಸ್ಥಾಪಕಿ, ಗರ್ಭಜ್ಯೋತಿ™ & ಗರ್ಭ ಸಂಸ್ಕಾರ ತರಬೇತುದಾರರು",
+        author_quote: "“ದುಃಖದ ಮೌನದಲ್ಲಿ, ಸೃಷ್ಟಿಯು ಜನನಕ್ಕಿಂತ ಮುಂಚೆಯೇ - ಗರ್ಭದ ಪ್ರಜ್ಞಾಪೂರ್ವಕ ಶಕ್ತಿಯಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ ಎಂದು ನಾನು ಕಂಡುಕೊಂಡೆ.”",
+        author_p1: "ಮದುವೆಯಾದ ಕೇವಲ ಆರು ತಿಂಗಳಲ್ಲೇ ಅನುಷಾ ಗರ್ಭಪಾತದ ತೀವ್ರ ನೋವನ್ನು ಅನುಭವಿಸಿದರು. ದುಃಖಕ್ಕೆ ಶರಣಾಗದೆ, ಅವರು ಪ್ರಾಚೀನ ವೈದಿಕ ವಿಜ್ಞಾನವಾದ <em>ಗರ್ಭ ಸಂಸ್ಕಾರ</em>ದ ಆಳವಾದ ಅಧ್ಯಯನಕ್ಕೆ ಮುಂದಾದರು.",
+        author_p2: "ಮೂರು ತಿಂಗಳು ದೇಹ, ನರಮಂಡಲ ಮತ್ತು ಆತ್ಮವನ್ನು ಗುಣಪಡಿಸಿಕೊಂಡರು. ಪುನಃ ಗರ್ಭಧರಿಸಿದಾಗ, ದಿನನಿತ್ಯದ <em>ಗರ್ಭ ಸಂವಾದ</em>ದ ಮೂಲಕ ಮಗುವಿನೊಂದಿಗೆ ಸಂಭಾಷಿಸಿದರು. ಹೆರಿಗೆಯ ವೇಳೆಯಲ್ಲಿ <em>“ನಾವು ಸುರಕ್ಷಿತವಾಗಿದ್ದೇವೆ”</em> ಎಂದು ಪಿಸುಗುಟ್ಟಿದಾಗ, ಮಗು ಅದಕ್ಕೆ ಸ್ಪಂದಿಸಿ ಶಾಂತ ಹಾಗೂ ತೇಜಸ್ವಿಯಾಗಿ ಜನಿಸಿತು.",
+        author_p3: "ಆ ಪವಿತ್ರ ಮರುಜನ್ಮವು <strong>ಗರ್ಭಜ್ಯೋತಿ™</strong> ಸಂಸ್ಥೆಯ ಜನನಕ್ಕೆ ಕಾರಣವಾಯಿತು. ಇಂದು ಅನುಷಾ ಅವರು ಸಾವಿರಾರು ತಾಯಂದಿರಿಗೆ ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ ಸಾಗಲು ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಿದ್ದಾರೆ.",
+
+        // What's Inside
+        inside_eyebrow: "ಸಂಪೂರ್ಣ 9 ತಿಂಗಳ ಮಾರ್ಗಸೂಚಿ",
+        inside_title: "ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ?",
+        inside_subtitle: "ಗರ್ಭಧಾರಣೆಯಿಂದ ಹಿಡಿದು ಹೆರಿಗೆಯವರೆಗೆ ಪ್ರತಿಯೊಂದು ತ್ರೈಮಾಸಿಕದ ದೈನಂದಿನ ಆಚರಣೆಗಳಿಗೆ ಸಂಪೂರ್ಣ ಮಾರ್ಗದರ್ಶಿ.",
+        tri1_phase: "ಹಂತ ೦೧ • ೧–೧೨ ವಾರಗಳು",
+        tri1_title: "ಮೊದಲ ತ್ರೈಮಾಸಿಕ<br><span class=\"gradient-gold-text\">ಬೆಳಕಿನ ಬೇರೂರುವಿಕೆ</span>",
+        tri1_li1: "<strong>ಸಂಕಲ್ಪ:</strong> ಪ್ರಜ್ಞಾಪೂರ್ವಕ ತಾಯ್ತನದ ಸಂಕಲ್ಪ ಮತ್ತು ಶಕ್ತಿಯ ಸಮನ್ವಯ.",
+        tri1_li2: "<strong>ಆಯುರ್ವೇದ ಆಹಾರ:</strong> ವಾಕರಿಕೆ ಶಮನ ಮತ್ತು ಗರ್ಭದ ಕೋಶೀಯ ಪೋಷಣೆ.",
+        tri1_li3: "<strong>ನರಮಂಡಲದ ಶಾಂತಿ:</strong> ಆರಂಭಿಕ ಆತಂಕ ಮತ್ತು ಭಾವನಾತ್ಮಕ ಏರಿಳಿತಗಳ ಶಮನ.",
+        tri1_li4: "<strong>ಪವಿತ್ರ ವಿಶ್ರಾಂತಿ:</strong> ಜೀವಕೋಶಗಳ ರಚನೆಯ ಸೂಕ್ಷ್ಮ ಹಂತದ ಆರೈಕೆ.",
+        tri1_focus: "ಮುಖ್ಯ ಗುರಿ: ಅಡಿಪಾಯ, ಸುರಕ್ಷತೆ ಮತ್ತು ಕೋಶೀಯ ಪೋಷಣೆ",
+
+        tri2_phase: "ಹಂತ ೦೨ • ೧೩–೨೭ ವಾರಗಳು",
+        tri2_title: "ಎರಡನೇ ತ್ರೈಮಾಸಿಕ<br><span class=\"gradient-gold-text\">ಕಾಂತಿಯ ಪೋಷಣೆ</span>",
+        tri2_li1: "<strong>ಗರ್ಭ ಸಂವಾದ:</strong> ಮಗುವಿನೊಂದಿಗೆ ಪ್ರತಿದಿನ ಹೃದಯಸ್ಪರ್ಶಿ ಮಾತುಕತೆ.",
+        tri2_li2: "<strong>ಮಂತ್ರ ಮತ್ತು ರಾಗಗಳು:</strong> ಮಗುವಿನ ಮೆದುಳಿನ ಬೆಳವಣಿಗೆಗೆ ನಾದ ಚಿಕಿತ್ಸೆ.",
+        tri2_li3: "<strong>ದಂಪತಿಗಳ ಬಾಂಧವ್ಯ:</strong> ತಂದೆಯ ಧ್ವನಿ, ಸ್ಪರ್ಶ ಮತ್ತು ಪ್ರಾರ್ಥನೆಯಲ್ಲಿ ಸಹಭಾಗಿತ್ವ.",
+        tri2_li4: "<strong>ಚಕ್ರ ಸಮತೋಲನ:</strong> ವಂಶಪಾರಂಪರ್ಯ ಭಾವನಾತ್ಮಕ ಅಡೆತಡೆಗಳ ನಿವಾರಣೆ.",
+        tri2_focus: "ಮುಖ್ಯ ಗುರಿ: ಸಂಭಾಷಣೆ, ಪ್ರೀತಿ ಮತ್ತು ಮೆದುಳಿನ ಉತ್ತೇಜನ",
+
+        tri3_phase: "ಹಂತ ೦೩ • ೨೮–೪೦ ವಾರಗಳು",
+        tri3_title: "ಮೂರನೇ ತ್ರೈಮಾಸಿಕ<br><span class=\"gradient-gold-text\">ಜ್ಯೋತಿಯ ಸ್ವಾಗತ</span>",
+        tri3_li1: "<strong>ಜನನ ದೃಶ್ಯೀಕರಣ:</strong> ಹೆರಿಗೆಯ ಭಯವನ್ನು ನಿವಾರಿಸಿ ಧೈರ್ಯ ತುಂಬುವುದು.",
+        tri3_li2: "<strong>ಪ್ರಾಣಾಯಾಮ:</strong> ಸುಲಭ ಮತ್ತು ಶಾಂತಿಯುತ ಹೆರಿಗೆಗೆ ಉಸಿರಾಟದ ಅಭ್ಯಾಸ.",
+        tri3_li3: "<strong>ಹೆರಿಗೆಗಾಗಿ ಗರ್ಭ ಸಂವಾದ:</strong> ಮಗು ಸರಿಯಾದ ಸ್ಥಾನಕ್ಕೆ ಬರಲು ಮಾರ್ಗದರ್ಶನ.",
+        tri3_li4: "<strong>ಹೆರಿಗೆಯ ನಂತರದ ಆರೈಕೆ:</strong> ತಾಯಿಯ ಪುನಶ್ಚೇತನಕ್ಕೆ ೪೦ ದಿನಗಳ ಸುವರ್ಣ ನಿಯಮಗಳು.",
+        tri3_focus: "ಮುಖ್ಯ ಗುರಿ: ಭಯಮುಕ್ತತೆ, ಸುಲಭ ಹೆರಿಗೆ ಮತ್ತು ಪ್ರಸವಾನಂತರದ ಬೆಳಕು",
+
+        inside_science: "🔬 <strong>ವೈಜ್ಞಾನಿಕ ಸಮನ್ವಯ:</strong> ಈ ಪುಸ್ತಕದಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ಪ್ರಾಚೀನ ವೈದಿಕ ಅಭ್ಯಾಸವೂ ಆಧುನಿಕ ನರವಿಜ್ಞಾನ, ಎಪಿಜೆನೆಟಿಕ್ಸ್ ಮತ್ತು ಪ್ರಸವಪೂರ್ವ ಮನೋವಿಜ್ಞಾನದೊಂದಿಗೆ ಸಾಬೀತಾಗಿದೆ.",
+
+        // Why Different
+        diff_eyebrow: "ಸಾಮಾನ್ಯ ಪುಸ್ತಕಗಳಿಗಿಂತ ಭಿನ್ನ",
+        diff_title: "ಈ ಪುಸ್ತಕ ಏಕೆ ವಿಶಿಷ್ಟ?",
+        diff_subtitle: "ಹೆಚ್ಚಿನ ಪುಸ್ತಕಗಳು ಕೇವಲ ಗರ್ಭಕೋಶದ ದೈಹಿಕ ಬದಲಾವಣೆಗಳ ಬಗ್ಗೆ ಹೇಳುತ್ತವೆ. ಈ ಪುಸ್ತಕವು ನಿಮ್ಮ ಮಗುವಿನ ಪ್ರಜ್ಞೆಯನ್ನು ಹೇಗೆ ಜಾಗೃತಗೊಳಿಸಬೇಕೆಂದು ಕಲಿಸುತ್ತದೆ.",
+        diff_c1_title: "ವೈದಿಕ ಜ್ಞಾನ + ಆಧುನಿಕ ವಿಜ್ಞಾನ",
+        diff_c1_desc: "ಸಾಂಪ್ರದಾಯಿಕ ಗರ್ಭ ಸಂಸ್ಕಾರ ಮತ್ತು ಆಧುನಿಕ ನರವಿಜ್ಞಾನವನ್ನು ಸಂಯೋಜಿಸಿದ ಪ್ರಥಮ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶಿ.",
+        diff_c2_title: "ಸ್ವಂತ ಅನುಭವದ ಸಾಕ್ಷಿ",
+        diff_c2_desc: "ಕೇವಲ ಸಿದ್ಧಾಂತವಲ್ಲದೆ, ಸ್ವಂತ ನೋವು, ಸ್ವಯಂ-ಗುಣಮುಖತೆ ಮತ್ತು ಪವಿತ್ರ ತಾಯ್ತನದ ಅನುಭವದಿಂದ ಬರೆದ ಪುಸ್ತಕ.",
+        diff_c3_title: "ತ್ರೈಮಾಸಿಕವಾರು ದೈನಂದಿನ ಆಚರಣೆ",
+        diff_c3_desc: "ಗೊಂದಲವಿಲ್ಲದ, ಸರಳವಾದ ದೈನಂದಿನ ಆಚರಣೆಗಳು, ಸಂಕಲ್ಪಗಳು ಮತ್ತು ಪೌಷ್ಟಿಕ ಆಹಾರ ಪದ್ಧತಿ.",
+        diff_c4_title: "ಪತಿಯ ಸಕ್ರಿಯ ಸಹಭಾಗಿತ್ವ",
+        diff_c4_desc: "ತಂದೆಯು ಕೇವಲ ಪ್ರೇಕ್ಷಕರಾಗದೆ ಗರ್ಭಧಾರಣೆಯ ಪಯಣದಲ್ಲಿ ಸಕ್ರಿಯವಾಗಿ ಪಾಲ್ಗೊಳ್ಳಲು ಮಾರ್ಗದರ್ಶನ.",
+        diff_c5_title: "ಸಾರ್ವತ್ರಿಕ ಅನ್ವಯತೆ",
+        diff_c5_desc: "ಭಾರತೀಯ ಪರಂಪರೆಯಲ್ಲಿ ಬೇರೂರಿದ್ದು, ಆಧುನಿಕ ಜಗತ್ತಿನ ಯಾವುದೇ ದಂಪತಿಗಳು ಸುಲಭವಾಗಿ ಅಳವಡಿಸಿಕೊಳ್ಳಬಹುದು.",
+
+        // Benefits
+        ben_eyebrow: "ಪರಿವರ್ತನೆಯ ಪ್ರಭಾವ",
+        ben_title: "ಪ್ರಜ್ಞಾಪೂರ್ವಕ ಗರ್ಭಾವಸ್ಥೆಯ ಅದ್ಭುತ ಫಲಿತಾಂಶಗಳು",
+        ben_subtitle: "ನೀವು ಒಳಗಿನ ಬೆಳಕನ್ನು ಬೆಳಗಿಸಿದಾಗ, ಆ ಪರಿವರ್ತನೆ ಇಡೀ ವಂಶಾವಳಿಯನ್ನೇ ಬೆಳಗಿಸುತ್ತದೆ.",
+        ben_mother_title: "ತಾಯಿಗೆ",
+        ben_m1: "ಭಾವನಾತ್ಮಕ ಸ್ಥಿರತೆ ಮತ್ತು ಗರ್ಭಾವಸ್ಥೆಯ ಆತಂಕದಿಂದ ಸಂಪೂರ್ಣ ಮುಕ್ತಿ.",
+        ben_m2: "ಪ್ರತಿ ತ್ರೈಮಾಸಿಕಕ್ಕೂ ನಿಖರವಾದ ದೈನಂದಿನ ಮಾರ್ಗದರ್ಶನ.",
+        ben_m3: "ಉತ್ತಮ ದೈಹಿಕ ಶಕ್ತಿ, ಹಾರ್ಮೋನ್ ಸಮತೋಲನ ಮತ್ತು ಸುಖಕರ ನಿದ್ರೆ.",
+        ben_m4: "ಹುಟ್ಟುವ ಮೊದಲೇ ಮಗುವಿನೊಂದಿಗೆ ಆಳವಾದ ಆತ್ಮೀಯ ಅನುಬಂಧ.",
+        ben_m5: "ಹೆರಿಗೆಯ ಸಮಯದಲ್ಲಿ ಭಯವಿಲ್ಲದ, ಆತ್ಮವಿಶ್ವಾಸದ ಶಾಂತ ಮನಸ್ಥಿತಿ.",
+        ben_father_title: "ತಂದೆಗೆ",
+        ben_f1: "ಗರ್ಭಾವಸ್ಥೆಯ ಸಂಪೂರ್ಣ ಪಯಣದಲ್ಲಿ ಸ್ಪಷ್ಟ ಮತ್ತು ಸಕ್ರಿಯ ಪಾತ್ರ.",
+        ben_f2: "ದಂಪತಿಗಳ ನಡುವಿನ ಪ್ರೀತಿ ಮತ್ತು ಪರಸ್ಪರ ನಂಬಿಕೆಯನ್ನು ಹೆಚ್ಚಿಸುವ ಆಚರಣೆಗಳು.",
+        ben_f3: "ಗರ್ಭ ಸಂವಾದದ ಮೂಲಕ ಮಗುವಿನೊಂದಿಗೆ ನೇರ ಧ್ವನಿ ಸಂಪರ್ಕ.",
+        ben_f4: "ಕುಟುಂಬದ ರಕ್ಷಣಾತ್ಮಕ ಆಧಾರಸ್ತಂಭವಾಗಿ ನೆಮ್ಮದಿ ಮತ್ತು ವಿಶ್ವಾಸ.",
+        ben_family_title: "ಕುಟುಂಬಕ್ಕೆ",
+        ben_fam1: "ಪೀಳಿಗೆಯಿಂದ ಬಂದ ಆತಂಕ ಮತ್ತು ಒತ್ತಡದ ಮಾದರಿಗಳನ್ನು ಮುರಿಯುವುದು.",
+        ben_fam2: "ಶಾಂತ, ಭಾವನಾತ್ಮಕವಾಗಿ ಸದೃಢ ಮತ್ತು ಬುದ್ಧಿವಂತ ಮಗುವಿನ ಜನನ.",
+        ben_fam3: "ಸಕಾರಾತ್ಮಕ ಮಾತೃ ಶಕ್ತಿಯಿಂದ ತುಂಬಿದ ಶಾಂತಿಯುತ ಗೃಹ ವಾತಾವರಣ.",
+        ben_fam4: "ಪ್ರಬುದ್ಧ ಮತ್ತು ಸುಸಂಸ್ಕೃತ ಪೀಳಿಗೆಗೆ ಭದ್ರ ಬುನಾದಿ.",
+        ben_family_quote: "“ಏಕೆಂದರೆ ಒಬ್ಬ ಮಹಿಳೆ ತನ್ನನ್ನು ತಾನು ಗುಣಪಡಿಸಿಕೊಂಡಾಗ, ಅವಳು ತಲೆಮಾರುಗಳನ್ನು ಗುಣಪಡಿಸುತ್ತಾಳೆ.”",
+
+        // Who It's For
+        aud_eyebrow: "ಈ ಪುಸ್ತಕ ಯಾರಿಗೆ?",
+        aud_title: "ಈ ಪುಸ್ತಕ ನಿಮಗೆ ಸರಿಹೊಂದುವುದೇ?",
+        aud_subtitle: "ನೀವು ಗರ್ಭಧಾರಣೆಗೆ ಯೋಜಿಸುತ್ತಿರಲಿ ಅಥವಾ ಹೆರಿಗೆಯ ದಿನಗಳನ್ನು ಎಣಿಸುತ್ತಿರಲಿ, ಈ ಮಾರ್ಗದರ್ಶಿ ನಿಮ್ಮ ಸಂಗಾತಿ.",
+        aud_c1_title: "ನಿರೀಕ್ಷಿತ ತಾಯಂದಿರು",
+        aud_c1_desc: "ಭಯಮುಕ್ತತೆ, ಆಂತರಿಕ ಶಾಂತಿ ಮತ್ತು ಮಗುವಿನೊಂದಿಗೆ ಆಳವಾದ ಸಂಪರ್ಕವನ್ನು ಬಯಸುವ ಯಾವುದೇ ಹಂತದ ತಾಯಂದಿರು.",
+        aud_c2_title: "ಗರ್ಭಧಾರಣೆಗೆ ಯೋಜಿಸುವ ದಂಪತಿಗಳು",
+        aud_c2_desc: "ಪವಿತ್ರ ಜೀವವನ್ನು ಸ್ವಾಗತಿಸಲು ದೇಹ ಮತ್ತು ಮನಸ್ಸನ್ನು ಶುದ್ಧೀಕರಿಸಲು ಬಯಸುವ ದಂಪತಿಗಳು.",
+        aud_c3_title: "ಜೀವನಸಂಗಾತಿಗಳು",
+        aud_c3_desc: "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಪೂರ್ಣ ಹೃದಯದಿಂದ ಪಾಲ್ಗೊಳ್ಳಲು ಮತ್ತು ಜೊತೆಯಾಗಿರಲು ಬಯಸುವ ಪತಿಯಂದಿರು.",
+        aud_c4_title: "ಆರೋಗ್ಯ ವೃತ್ತಿಪರರು",
+        aud_c4_desc: "ತಾಯಂದಿರಿಗೆ ಶಿಫಾರಸು ಮಾಡಲು ಸಮಗ್ರ ಹಾಗೂ ವೈಜ್ಞಾನಿಕ ಪುಸ್ತಕವನ್ನು ಹುಡುಕುತ್ತಿರುವ ವೈದ್ಯರು ಮತ್ತು ಯೋಗ ತರಬೇತುದಾರರು.",
+
+        // Testimonials
+        tst_eyebrow: "ಓದುಗರ ಪ್ರೀತಿಯ ಮಾತುಗಳು",
+        tst_title: "ತಾಯಂದಿರು ಮತ್ತು ಕುಟುಂಬಗಳ ನೈಜ ಅನುಭವಗಳು",
+        tst_subtitle: "ಗರ್ಭಜ್ಯೋತಿಯಿಂದ ಪ್ರೇರಿತರಾದ ತಾಯಂದಿರು ಮತ್ತು ದಂಪತಿಗಳ ನೈಜ ಅನುಭವಗಳು.",
+        tst_q1: "\"ಹಿಂದಿನ ಗರ್ಭಪಾತದ ನಂತರ, ಎರಡನೇ ಗರ್ಭಧಾರಣೆಯಲ್ಲಿ ವಿಪರೀತ ಭಯವಿತ್ತು. ಅನುಷಾ ಅವರ ಪುಸ್ತಕ ಓದಿದ ತಕ್ಷಣ ಮನಸ್ಸಿಗೆ ನೆಮ್ಮದಿ ಸಿಕ್ಕಿತು. ಗರ್ಭ ಸಂವಾದದ ಮೂಲಕ ಮಗುವಿನೊಂದಿಗೆ ಗಾಢವಾದ ಬಾಂಧವ್ಯ ಬೆಳೆಯಿತು, ನನ್ನ ಮಗಳು ತುಂಬಾ ಶಾಂತವಾಗಿ ಮತ್ತು ತೇಜಸ್ವಿಯಾಗಿ ಜನಿಸಿದಳು!\"",
+        tst_a1_name: "ಮೀರಾ ಆರ್.",
+        tst_a1_role: "ಪ್ರಜ್ಞಾವಂತ ತಾಯಿ, ಬೆಂಗಳೂರು",
+        tst_q2: "\"ಪತಿಯಾಗಿ, ಆಸ್ಪತ್ರೆಗೆ ಹೋದಾಗ ನನಗೇನು ಮಾಡಬೇಕೆಂದು ತೋಚುತ್ತಿರಲಿಲ್ಲ. ಈ ಪುಸ್ತಕವು ಸಂಜೆ ಪತ್ನಿಯೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮಾಡಲು ಪವಿತ್ರ ಆಚರಣೆಗಳನ್ನು ಕಲಿಸಿತು. ಇದು ನಮ್ಮ ದಾಂಪತ್ಯವನ್ನು ಇನ್ನಷ್ಟು ಸುಂದರಗೊಳಿಸಿತು.\"",
+        tst_a2_name: "ಕಾರ್ತಿಕ್ & ಪೂಜಾ",
+        tst_a2_role: "ನವ ದಂಪತಿಗಳು, ಮೈಸೂರು",
+        tst_q3: "\"ವೈದಿಕ ಮಂತ್ರಗಳು ಮತ್ತು ನರವಿಜ್ಞಾನದ ಸಂಯೋಜನೆ ಅದ್ಭುತವಾಗಿದೆ. ಇದು ನನ್ನ ತಾರ್ಕಿಕ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತಾ ಆಧ್ಯಾತ್ಮಿಕ ಶಾಂತಿಯನ್ನು ನೀಡಿತು. ಪ್ರತಿಯೊಬ್ಬ ಗರ್ಭಿಣಿಯೂ ಇದನ್ನು ಓದಲೇಬೇಕು!\"",
+        tst_a3_name: "ಡಾ. ಸೌಮ್ಯಾ ವಿ.",
+        tst_a3_role: "ಆಯುರ್ವೇದ ವೈದ್ಯರು & ತಾಯಿ",
+
+        // Sample Lead Magnet
+        sample_eyebrow: "ಇಂದೇ ಜ್ಞಾನದ ಅನುಭವ ಪಡೆಯಿರಿ",
+        sample_title: "ಉಚಿತ ಅಧ್ಯಾಯ + ಮಾರ್ಗದರ್ಶಿತ ಧ್ಯಾನ ಆಡಿಯೋ ಪಡೆಯಿರಿ",
+        sample_desc: "<em>ಗರ್ಭಜ್ಯೋತಿ</em> ಪುಸ್ತಕದ ವಿಶೇಷ ಆರಂಭಿಕ ಅಧ್ಯಾಯವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ೧೦ ನಿಮಿಷಗಳ ಪವಿತ್ರ <strong>“ಅಹಂ ಜ್ಯೋತಿ ಸ್ವರೂಪಿಣಿ”</strong> ಗರ್ಭ ಧ್ಯಾನ ಆಡಿಯೋವನ್ನು ಉಚಿತವಾಗಿ ಪಡೆಯಿರಿ.",
+        sample_lbl_name: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು *",
+        sample_lbl_email: "ಇಮೇಲ್ ವಿಳಾಸ *",
+        sample_lbl_stage: "ಪ್ರಸ್ತುತ ಹಂತ",
+        stage_opt_planning: "ಗರ್ಭಧಾರಣೆಯ ಯೋಜನೆ",
+        stage_opt_tri1: "ಮೊದಲ ತ್ರೈಮಾಸಿಕ (೧–೧೨ ವಾರಗಳು)",
+        stage_opt_tri2: "ಎರಡನೇ ತ್ರೈಮಾಸಿಕ (೧೩–೨೭ ವಾರಗಳು)",
+        stage_opt_tri3: "ಮೂರನೇ ತ್ರೈಮಾಸಿಕ (೨೮–೪೦ ವಾರಗಳು)",
+        stage_opt_practitioner: "ವೈದ್ಯರು / ಯೋಗ ತರಬೇತುದಾರರು / ಇತರರು",
+        sample_btn: "ಉಚಿತ ಅಧ್ಯಾಯ ಮತ್ತು ಆಡಿಯೋ ಕಳುಹಿಸಿ",
+        sample_privacy: "🔒 100% ಗೌಪ್ಯತೆ. ಯಾವುದೇ ಸ್ಪ್ಯಾಮ್ ಇರುವುದಿಲ್ಲ.",
+
+        // Pricing
+        price_eyebrow: "ನಿಮ್ಮ ಮಾಧ್ಯಮವನ್ನು ಆರಿಸಿ",
+        price_title: "ಗರ್ಭಜ್ಯೋತಿ ಪ್ರತಿಯನ್ನು ಕಾಯ್ದಿರಿಸಿ",
+        price_subtitle: "ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಲಭ್ಯವಿದೆ. ವಿಶೇಷ ಬಿಡುಗಡೆ ಕೊಡುಗೆಗಳೊಂದಿಗೆ ಇಂದೇ ನಿಮ್ಮ ಪ್ರತಿಯನ್ನು ಪಡೆದುಕೊಳ್ಳಿ.",
+        pricing_ebook_tag: "ಡಿಜಿಟಲ್ ಆವೃತ್ತಿ",
+        pricing_ebook_title: "ಇ-ಬುಕ್ (ಡಿಜಿಟಲ್)",
+        pricing_ebook_desc: "ಪಿಡಿಎಫ್ ಮತ್ತು ಕಿಂಡಲ್ ಮಾದರಿಯಲ್ಲಿ ತಕ್ಷಣ ಡೌನ್‌ಲೋಡ್. ಮೊಬೈಲ್ ಅಥವಾ ಟ್ಯಾಬ್ಲೆಟ್‌ನಲ್ಲಿ ತಕ್ಷಣ ಓದಿ.",
+        pricing_ebook_b1: "ತಕ್ಷಣದ ಡಿಜಿಟಲ್ ಡೌನ್‌ಲೋಡ್",
+        pricing_ebook_b2: "ಹುಡುಕಬಹುದಾದ ಇಂಟರಾಕ್ಟಿವ್ ಪಿಡಿಎಫ್",
+        pricing_ebook_b3: "ಪ್ರಿಂಟ್ ಮಾಡಬಹುದಾದ ತ್ರೈಮಾಸಿಕ ಚೆಕ್‌ಲಿಸ್ಟ್",
+        pricing_ebook_b4: "ಆಡಿಯೋ ಸಂಕಲ್ಪಗಳ ಎಂಪಿ೩",
+        pricing_ebook_btn: "ಡಿಜಿಟಲ್ ಪ್ರತಿ ಪಡೆಯಿರಿ",
+
+        pricing_paperback_ribbon: "ಅತ್ಯಂತ ಜನಪ್ರಿಯ • ವಿಶೇಷ ಬಿಡುಗಡೆ ಕೊಡುಗೆ",
+        pricing_paperback_tag: "ಮುದ್ರಿತ ಪುಸ್ತಕ",
+        pricing_paperback_title: "ಡೀಲಕ್ಸ್ ಪೇಪರ್‌ಬ್ಯಾಕ್",
+        pricing_paperback_desc: "ಸುವರ್ಣ ಅಲಂಕಾರದೊಂದಿಗೆ ಅತ್ಯುನ್ನತ ಗುಣಮಟ್ಟದ ಆಕರ್ಷಕ ಮುದ್ರಿತ ಪುಸ್ತಕ.",
+        pricing_paperback_b1: "ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಬೈಂಡಿಂಗ್ ಮುದ್ರಣ",
+        pricing_paperback_b2: "<strong>ಬೋನಸ್ #1:</strong> ಮಾರ್ಗದರ್ಶಿತ ಧ್ಯಾನ ಆಡಿಯೋ ಪ್ಯಾಕ್",
+        pricing_paperback_b3: "<strong>ಬೋನಸ್ #2:</strong> ೯ ತಿಂಗಳ ಪ್ರಿಂಟೇಬಲ್ ಜರ್ನಲ್",
+        pricing_paperback_b4: "<strong>ಬೋನಸ್ #3:</strong> ವಿಶೇಷ ಲೈವ್ ವೆಬ್‌ನಾರ್ ಪ್ರವೇಶ",
+        pricing_paperback_b5: "ಭಾರತದಾದ್ಯಂತ ಮನೆಬಾಗಿಲಿಗೆ ವಿತರಣೆ",
+        pricing_paperback_btn: "ಪುಸ್ತಕ ಆರ್ಡರ್ ಮಾಡಿ (₹568)",
+        pricing_paperback_amz: "ಅಥವಾ ಅಮೆಜಾನ್‌ನಲ್ಲಿ ಖರೀದಿಸಿ →",
+
+        pricing_bundle_tag: "ಸಮಗ್ರ ಬಂಡಲ್",
+        badge_coming_soon: "🔜 ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ",
+        pricing_bundle_title: "ದ ಸೇಕ್ರೆಡ್ ಜರ್ನಿ ಕಿಟ್",
+        pricing_bundle_desc: "ಡೀಲಕ್ಸ್ ಮುದ್ರಿತ ಪುಸ್ತಕ + ಇ-ಬುಕ್ + ಪೂರ್ಣ ಆಡಿಯೋ ಪುಸ್ತಕ + 1:1 ಮಾರ್ಗದರ್ಶನ ಕರೆ ವೋಚರ್.",
+        pricing_bundle_b1: "ಮುದ್ರಿತ ಪುಸ್ತಕ + ತಕ್ಷಣದ ಇ-ಬುಕ್",
+        pricing_bundle_b2: "೫ ಗಂಟೆಗಳ ಸಂಪೂರ್ಣ ಆಡಿಯೋ ಪುಸ್ತಕ",
+        pricing_bundle_b3: "೧೦ ಮಾರ್ಗದರ್ಶಿತ ಧ್ಯಾನಗಳ ಸಂಗ್ರಹ",
+        pricing_bundle_b4: "೧೫ ನಿಮಿಷಗಳ ಮಾರ್ಗದರ್ಶನ ಸೆಷನ್ ವೋಚರ್",
+        pricing_btn_bundle: "ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ",
+        pricing_urgency: "⏳ <strong>ಸೀಮಿತ ಬಿಡುಗಡೆ ಕೊಡುಗೆ:</strong> ಕೂಪನ್ ಕೋಡ್ <code>GJANU111</code> ನೊಂದಿಗೆ ವಿಶೇಷ ರಿಯಾಯಿತಿ ದರವು ಮೊದಲ ೨೦ ನೋಂದಣಿಗಳಿಗೆ ಮಾತ್ರ ಲಭ್ಯವಿದೆ!",
+
+        // FAQ
+        faq_eyebrow: "ಸ್ಪಷ್ಟ ವಿವರಣೆಗಳು",
+        faq_title: "ಸಾಮಾನ್ಯವಾಗಿ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು",
+        faq_subtitle: "ಪುಸ್ತಕ, ದೈನಂದಿನ ಆಚರಣೆಗಳು ಮತ್ತು ವೈದ್ಯಕೀಯ ಆರೈಕೆಯೊಂದಿಗೆ ಸಮನ್ವಯದ ಬಗ್ಗೆ ಸಂಪೂರ್ಣ ಮಾಹಿತಿ.",
+        faq_q1: "ಹೆಚ್ಚಿನ ಅಪಾಯದ (ಹೈ-ರಿಸ್ಕ್) ಗರ್ಭಾವಸ್ಥೆಗೆ ಇದು ಸುರಕ್ಷಿತವೇ?",
+        faq_a1: "<strong>ಖಂಡಿತವಾಗಿಯೂ ಹೌದು.</strong> <em>ಗರ್ಭಜ್ಯೋತಿ</em>ಯು ನಿಮ್ಮ ವೈದ್ಯರ ಚಿಕಿತ್ಸೆಗೆ ಪೂರಕವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಭಾವನಾತ್ಮಕ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಮಾರ್ಗದರ್ಶಿಯಾಗಿದೆ — <strong>ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆಗೆ ಪರ್ಯಾಯವಲ್ಲ</strong>. ಉಸಿರಾಟ, ಧ್ಯಾನ ಮತ್ತು ಸಂಕಲ್ಪಗಳು ಒತ್ತಡದ ಹಾರ್ಮೋನ್‌ಗಳನ್ನು ಕಡಿಮೆ ಮಾಡಿ ತಾಯಿ-ಮಗುವಿಗೆ ಶಾಂತ ವಾತಾವರಣವನ್ನು ಸೃಷ್ಟಿಸುತ್ತವೆ. ಯಾವುದೇ ಆಹಾರ ಬದಲಾವಣೆಗಳಿಗೆ ವೈದ್ಯರ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+        faq_q2: "ನಾನು ಈಗಾಗಲೇ ೨ ಅಥವಾ ೩ನೇ ತ್ರೈಮಾಸಿಕದಲ್ಲಿದ್ದೇನೆ — ನಾನು ಈಗ ಪ್ರಾರಂಭಿಸಬಹುದೇ?",
+        faq_a2: "<strong>ಖಂಡಿತವಾಗಿ, ತಕ್ಷಣವೇ ಪ್ರಾರಂಭಿಸಬಹುದು!</strong> ಪುಸ್ತಕವು ತ್ರೈಮಾಸಿಕವಾರು ರಚನೆಯಾಗಿರುವುದರಿಂದ, ನೀವು ಯಾವುದೇ ಹಂತದಲ್ಲಿದ್ದರೂ ಆ ಹಂತದ <em>ಗರ್ಭ ಸಂವಾದ</em>, ನಾದ ಚಿಕಿತ್ಸೆ ಮತ್ತು ಹೆರಿಗೆಯ ದೃಶ್ಯೀಕರಣವನ್ನು ತಕ್ಷಣ ಅನುಸರಿಸಬಹುದು. ಕೆಲವೇ ವಾರಗಳ ಅಭ್ಯಾಸವೂ ಹೆರಿಗೆಯ ಮೊದಲು ಅಪಾರ ಶಾಂತಿ ನೀಡುತ್ತದೆ.",
+        faq_q3: "ಈ ಪುಸ್ತಕವು ಕೇವಲ ನಿರ್ದಿಷ್ಟ ಧರ್ಮ ಅಥವಾ ನಂಬಿಕೆಗೆ ಸೀಮಿತವೇ?",
+        faq_a3: "<strong>ಇಲ್ಲ, ಇದು ಎಲ್ಲ ಪೋಷಕರಿಗೂ ಸಾರ್ವತ್ರಿಕವಾಗಿ ಅನ್ವಯಿಸುತ್ತದೆ.</strong> ಈ ಅಭ್ಯಾಸಗಳು ಭಾರತೀಯ ಗರ್ಭ ಸಂಸ್ಕಾರದ ಪರಂಪರೆಯಲ್ಲಿ ಬೇರೂರಿದ್ದರೂ, ಮಗುವಿನೊಂದಿಗೆ ಸಂಭಾಷಣೆ, ಒತ್ತಡ ನಿವಾರಣೆ, ಧನಾತ್ಮಕ ಸಂಕಲ್ಪಗಳು ಮತ್ತು ದಂಪತಿಗಳ ಪ್ರೀತಿಯ ಸಹಭಾಗಿತ್ವವು ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಉಪಯುಕ್ತವಾದ ಸಾರ್ವತ್ರಿಕ ಮಾನವೀಯ ವಿಜ್ಞಾನವಾಗಿದೆ.",
+        faq_q4: "ಪುಸ್ತಕವು ಯಾವ ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯವಿದೆ?",
+        faq_a4: "ಪುಸ್ತಕವು <strong>ಹೃದಯಸ್ಪರ್ಶಿ ಕನ್ನಡ (ಗರ್ಭಜ್ಯೋತಿ)</strong> ಮತ್ತು <strong>ಇಂಗ್ಲಿಷ್</strong> ಎರಡೂ ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯವಿದೆ. ನೋಷನ್‌ಪ್ರೆಸ್ ಅಥವಾ ಅಮೆಜಾನ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡುವಾಗ ನಿಮ್ಮ ಆಯ್ಕೆಯ ಭಾಷೆಯನ್ನು ಆರಿಸಿಕೊಳ್ಳಬಹುದು.",
+
+        // Closing & Footer
+        closing_eyebrow: "ನಿಮ್ಮ ಪವಿತ್ರ ಜಾಗೃತಿ",
+        closing_mantra: "“ಅಹಂ ಜ್ಯೋತಿ ಸ್ವರೂಪಿಣಿ — ನಾನು ಬೆಳಕಿನ ಸ್ವರೂಪ”",
+        closing_line: "ನಿಮ್ಮ ಗರ್ಭವು ಕೇವಲ ದೈಹಿಕ ಜಾಗವಲ್ಲ — ಅದು ನಮ್ಮ ಜಗತ್ತಿನ ಭವಿಷ್ಯವನ್ನು ಬೆಳಗಿಸುವ ಪವಿತ್ರ ದೇವಾಲಯ. ಭಯದಿಂದ ನಂಬಿಕೆಯೆಡೆಗೆ ಇಂದೇ ಹೆಜ್ಜೆಯಿಡಿ.",
+        closing_cta_btn: "ಗರ್ಭಜ್ಯೋತಿ ಪುಸ್ತಕವನ್ನು ಪಡೆಯಿರಿ",
+        closing_return_home: "ಗರ್ಭಜ್ಯೋತಿ ಮುಖ್ಯ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+        footer_copy: "&copy; <strong>ಗರ್ಭಜ್ಯೋತಿ™</strong> — ಗರ್ಭದಿಂದ ಜಗತ್ತಿಗೆ ಬೆಳಕು. ಲೇಖಕಿ: <strong>ಅನುಷಾ ಸಿ ಜಿ</strong>.",
+        footer_disclaimer: "ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಹಕ್ಕುತ್ಯಾಗ: ಈ ಪುಸ್ತಕದಲ್ಲಿರುವ ಮಾಹಿತಿಯು ಭಾವನಾತ್ಮಕ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಯೋಗಕ್ಷೇಮಕ್ಕಾಗಿ ಮಾತ್ರ, ಇದು ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆಗೆ ಪರ್ಯಾಯವಲ್ಲ."
+      }
+    };
+
+    var currentBookLang = 'en';
+
+    function setBookLang(lang) {
+      if (!bookTranslations[lang]) return;
+      currentBookLang = lang;
+      document.documentElement.setAttribute('lang', lang);
+
+      // Save preference
+      try {
+        localStorage.setItem('garbha_book_lang', lang);
+      } catch (e) {}
+
+      // Update toggle UI
+      var labelEn = document.getElementById('langLabelEn');
+      var labelKn = document.getElementById('langLabelKn');
+      var toggleTrack = document.getElementById('langToggleTrack');
+
+      if (labelEn && labelKn && toggleTrack) {
+        if (lang === 'kn') {
+          labelEn.classList.remove('active');
+          labelKn.classList.add('active');
+          toggleTrack.classList.add('kn');
+          toggleTrack.setAttribute('aria-checked', 'true');
+        } else {
+          labelEn.classList.add('active');
+          labelKn.classList.remove('active');
+          toggleTrack.classList.remove('kn');
+          toggleTrack.setAttribute('aria-checked', 'false');
+        }
+      }
+
+      var dict = bookTranslations[lang];
+
+      // Update text nodes with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update HTML nodes with data-i18n-html
+      document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+    }
+
+    function toggleBookLang() {
+      var nextLang = currentBookLang === 'en' ? 'kn' : 'en';
+      setBookLang(nextLang);
+    }
+
+    // Initialize saved language or default to en
+    document.addEventListener('DOMContentLoaded', function () {
+      var savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem('garbha_book_lang') || 'en';
+      } catch (e) {}
+      setBookLang(savedLang);
+    });
+
+    // Coupon Copy Handler
+    function copyCouponCode() {
+      var code = 'GJANU111';
+      var btn = document.getElementById('couponCopyBtn');
+      var originalHTML = btn ? btn.innerHTML : '';
+
+      function showCopiedFeedback() {
+        if (btn) {
+          btn.classList.add('copied');
+          btn.innerHTML = '<span>✓</span> <span>' + (currentBookLang === 'kn' ? 'ನಕಲಿಸಲಾಗಿದೆ!' : 'Copied!') + '</span>';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.innerHTML = originalHTML;
+          }, 2500);
+        }
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(showCopiedFeedback).catch(function () {
+          fallbackCopy(code);
+        });
+      } else {
+        fallbackCopy(code);
+      }
+
+      function fallbackCopy(text) {
+        var textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showCopiedFeedback();
+        } catch (err) {
+          console.error('Copy failed', err);
+        }
+        document.body.removeChild(textArea);
+      }
+    }
+
+    // Lead Capture Form Handler
     function handleSampleSubmit(e) {
       e.preventDefault();
       var name = document.getElementById('sampleName').value.trim();
@@ -2204,23 +3281,23 @@
       if (!name || !email) {
         statusMsg.style.display = 'block';
         statusMsg.style.color = '#FFE58F';
-        statusMsg.textContent = 'Please enter both your name and email address.';
+        statusMsg.textContent = currentBookLang === 'kn' ? 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.' : 'Please enter both your name and email address.';
         return false;
       }
 
-      // Basic email regex
       var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
         statusMsg.style.display = 'block';
         statusMsg.style.color = '#FFE58F';
-        statusMsg.textContent = 'Please provide a valid email address.';
+        statusMsg.textContent = currentBookLang === 'kn' ? 'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.' : 'Please provide a valid email address.';
         return false;
       }
 
-      // Client-side success confirmation (backend endpoint can be wired here)
       statusMsg.style.display = 'block';
       statusMsg.style.color = '#76e492';
-      statusMsg.innerHTML = '✨ <strong>Thank you, ' + name + '!</strong> Your free chapter and guided meditation audio link have been sent to <em>' + email + '</em>. Please check your inbox in a moment.';
+      statusMsg.innerHTML = currentBookLang === 'kn'
+        ? '✨ <strong>ಧನ್ಯವಾದಗಳು, ' + name + '!</strong> ನಿಮ್ಮ ಉಚಿತ ಅಧ್ಯಾಯ ಮತ್ತು ಧ್ಯಾನ ಆಡಿಯೋ ಲಿಂಕ್ ಅನ್ನು <em>' + email + '</em> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ಪರಿಶೀಲಿಸಿ.'
+        : '✨ <strong>Thank you, ' + name + '!</strong> Your free chapter and guided meditation audio link have been sent to <em>' + email + '</em>. Please check your inbox in a moment.';
       
       document.getElementById('freeChapterForm').reset();
       return false;
