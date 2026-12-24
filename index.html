@@ -2388,6 +2388,141 @@
         font-size: 0.78rem;
       }
     }
+
+    /* =========================================================
+       YOUTUBE VIDEO PREVIEW CAROUSEL
+
+
+       ========================================================= */
+    .yt-carousel-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .yt-carousel-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    body.liquid-glass-active .yt-carousel-card {
+      background: var(--liquid-sheen), var(--glass-bg) !important;
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(106%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(106%) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow:
+        inset 0 1.5px 1px 0 var(--glass-specular),
+        inset 0 -1px 1px 0 rgba(0, 0, 0, 0.4),
+        0 14px 40px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(212, 175, 55, 0.08) !important;
+    }
+
+    .yt-player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: var(--bg-deep);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .yt-player-frame iframe,
+    .yt-player-frame > div {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-controls-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .yt-control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .yt-btn {
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .yt-status-indicator {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      white-space: nowrap;
+    }
+
+    .yt-meta-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 2px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+      padding-bottom: 14px;
+    }
+
+    .yt-video-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    @media (max-width: 640px) {
+      .yt-carousel-card {
+        padding: 18px;
+      }
+      .yt-meta-bar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .yt-video-title {
+        text-align: center;
+      }
+      .yt-controls-bar {
+        justify-content: center;
+      }
+      .yt-control-group {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 
@@ -2654,11 +2789,8 @@
 
         <div class="beginnings-grid">
           <div class="baby-video-wrap">
-            <video id="babyVideo" class="baby-video" controls playsinline
-              poster="GarbhaJyothi/Icons_and_images/IMG-20260722-WA0030.jpg">
-              <source
-                src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c02cba3e430f8c6ebf8b65287e076a08&profile_id=139&oauth2_token_id=57447761"
-                type="video/mp4">
+            <video id="babyVideo" class="baby-video" controls playsinline>
+              <source src="/logovideos/welcome_video.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
           </div>
@@ -2709,6 +2841,42 @@
               heals, generations evolve.</p>
             <p data-i18n="mission_p3">To illuminate the path for the next generation - one womb, one woman, one
               awakening at a time.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- YouTube Video Preview Carousel Section -->
+      <section id="youtube-carousel" class="reveal" aria-labelledby="yt-carousel-heading">
+        <h2 id="yt-carousel-heading" class="section-title">Stories of New Path</h2>
+        <p class="section-subtitle">Explore Garbha Jyothi teachings, guided reflections, and conscious motherhood insights.</p>
+
+        <div class="yt-carousel-wrapper">
+          <div class="yt-carousel-card">
+            <div class="yt-player-frame">
+              <iframe
+                id="ytPlayerFrame"
+                src="https://www.youtube.com/embed/A29MrSQZaRs?autoplay=0&controls=1&rel=0"
+                title="Success story of Divya"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="yt-meta-bar">
+              <h3 id="ytVideoTitle" class="yt-video-title">Success story of Divya</h3>
+              <span id="ytVideoCounter" class="yt-status-indicator">1 / 3</span>
+            </div>
+
+            <div class="yt-controls-bar" style="justify-content: center;">
+              <div class="yt-control-group">
+                <button type="button" id="ytPrevBtn" class="btn btn-secondary yt-btn" onclick="prevYtVideo()" aria-label="Previous video">
+                  &larr; Previous
+                </button>
+                <button type="button" id="ytNextBtn" class="btn btn-secondary yt-btn" onclick="nextYtVideo()" aria-label="Next video">
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -3975,6 +4143,81 @@
         window.location.replace('book/');
       }
     });
+    // =========================================================
+    // YOUTUBE VIDEO PREVIEW CAROUSEL (Scalable Playlist)
+    // Add more { id: "VIDEO_ID_OR_URL", title: "Video Title" } entries below.
+    // =========================================================
+    var YT_PLAYLIST = [
+      { id: 'A29MrSQZaRs', title: 'Success story of Divya' },
+      { id: 'SB_BHJzJdOQ', title: 'Vidya, Working mom 2nd preg success story' },
+      { id: 'cvKDieFyqkI', title: "Pregnancy with fibroid, Miracle baby, Anvita's success story" },
+      { id: 'd_9sL3-c4uc', title: 'Success story of ರಕ್ಷಿತ '}
+    ];
+
+    var ytCurrentIndex = 0;
+
+    function extractYouTubeId(urlOrId) {
+      if (!urlOrId || typeof urlOrId !== 'string') return '';
+      var trimmed = urlOrId.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      var patterns = [
+        /(?:youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/
+      ];
+      for (var i = 0; i < patterns.length; i++) {
+        var match = trimmed.match(patterns[i]);
+        if (match && match[1]) {
+          return match[1];
+        }
+      }
+      return '';
+    }
+
+    function getYtPlaylistItem(index) {
+      var item = YT_PLAYLIST[index];
+      if (typeof item === 'string') {
+        return { id: extractYouTubeId(item), title: 'Video ' + (index + 1) };
+      }
+      return {
+        id: extractYouTubeId(item && (item.id || item.url)),
+        title: (item && item.title) ? item.title : ('Video ' + (index + 1))
+      };
+    }
+
+    function renderCurrentYtVideo() {
+      var currentItem = getYtPlaylistItem(ytCurrentIndex);
+      var frameEl = document.getElementById('ytPlayerFrame');
+      var titleEl = document.getElementById('ytVideoTitle');
+      var counterEl = document.getElementById('ytVideoCounter');
+
+      if (frameEl && currentItem.id) {
+        frameEl.src = 'https://www.youtube.com/embed/' + currentItem.id + '?autoplay=0&controls=1&rel=0';
+        frameEl.title = currentItem.title;
+      }
+      if (titleEl) {
+        titleEl.textContent = currentItem.title;
+      }
+      if (counterEl) {
+        counterEl.textContent = (ytCurrentIndex + 1) + ' / ' + YT_PLAYLIST.length;
+      }
+    }
+
+    function prevYtVideo() {
+      if (!YT_PLAYLIST.length) return;
+      ytCurrentIndex = (ytCurrentIndex - 1 + YT_PLAYLIST.length) % YT_PLAYLIST.length;
+      renderCurrentYtVideo();
+    }
+
+    function nextYtVideo() {
+      if (!YT_PLAYLIST.length) return;
+      ytCurrentIndex = (ytCurrentIndex + 1) % YT_PLAYLIST.length;
+      renderCurrentYtVideo();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderCurrentYtVideo);
   </script>
 </body>
 
