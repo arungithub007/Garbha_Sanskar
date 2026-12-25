@@ -426,8 +426,10 @@
 
     .hero-logo-glow {
       position: relative;
-      width: 320px;
-      height: 320px;
+      width: 380px;
+      height: 240px;
+      max-width: 100%;
+      border-radius: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -437,8 +439,8 @@
       content: "";
       position: absolute;
       inset: -15px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.08) 50%, transparent 70%);
-      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.08) 50%, transparent 70%);
+      border-radius: 24px;
       filter: blur(10px);
       animation: pulseGlow 5s ease-in-out infinite;
       z-index: 0;
@@ -459,10 +461,11 @@
     }
 
     .hero-main-img {
-      width: 280px;
-      height: 280px;
+      width: 360px;
+      height: 225px;
+      max-width: 100%;
       object-fit: cover;
-      border-radius: 50%;
+      border-radius: 24px;
       border: 3px solid rgba(212, 175, 55, 0.65);
       box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
       animation: floatingImage 6s ease-in-out infinite;
@@ -1192,13 +1195,15 @@
       }
 
       .hero-logo-glow {
-        width: 240px;
-        height: 240px;
+        width: 320px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        max-width: 100%;
       }
 
       .hero-main-img {
-        width: 220px;
-        height: 220px;
+        width: 100%;
+        height: auto;
       }
 
       .story-grid {
@@ -1281,6 +1286,11 @@
 
     /* Moving Logo Video Styling */
     .hero-main-video {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 10;
+      max-width: 100%;
+      border-radius: 24px;
       object-fit: cover;
       outline: none;
     }
@@ -2684,14 +2694,16 @@
       }
 
       .hero-logo-glow {
-        width: 210px;
-        height: 210px;
-        max-width: 100%;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        max-width: 360px;
       }
 
-      .hero-main-img {
-        width: 190px;
-        height: 190px;
+      .hero-main-img,
+      .hero-main-video {
+        width: 100%;
+        height: auto;
       }
 
       .section-title {
@@ -2930,7 +2942,7 @@
           <div class="hero-logo-glow">
             <video class="hero-main-img hero-main-video" autoplay loop muted playsinline
               poster="GarbhaJyothi/Icons_and_images/IMG-20260722-WA0031.jpg">
-              <source src="logovideos/logo_video.mp4" type="video/mp4">
+              <source src="logovideos/logo_in_hand.mp4" type="video/mp4">
             </video>
           </div>
         </div>
@@ -4086,20 +4098,56 @@
       }
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
       e.preventDefault();
+      var form = document.getElementById('contactForm');
       var name = document.getElementById('name').value.trim();
       var email = document.getElementById('email').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var message = document.getElementById('message').value.trim();
       var formMsg = document.getElementById('formMsg');
+      var submitBtn = form.querySelector('button[type="submit"]');
       var dict = translations[currentLang];
+
       if (!name || !email) {
         formMsg.style.color = '#D4AF37';
         formMsg.textContent = dict.form_error;
         return false;
       }
-      formMsg.style.color = '#8FCB8F';
-      formMsg.textContent = dict.form_success;
-      document.getElementById('contactForm').reset();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+      formMsg.textContent = '';
+
+      try {
+        await fetch('https://script.google.com/macros/s/AKfycbyoftp64PSjWWtCCS9VUNCcHI1QMDJKf3o-9aaGpd9EkVL0uBszMIIhsoNgkL0sGh00/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            message: message
+          })
+        });
+
+        formMsg.style.color = '#8FCB8F';
+        formMsg.textContent = dict.form_success;
+        form.reset();
+      } catch (err) {
+        formMsg.style.color = '#D4AF37';
+        formMsg.textContent = 'Unable to send message right now. Please reach out via email (garbhajyothi1@gmail.com) or WhatsApp instead.';
+        alert('Unable to send message due to a network error. Please reach out to us via email (garbhajyothi1@gmail.com) or WhatsApp instead.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+      }
+
       return false;
     }
 
